@@ -1,0 +1,132 @@
+title: Lifecycle Hooks Flow {
+  near: top-center
+  shape: text
+  style.font-size: 24
+  style.bold: true
+}
+
+user_request: User Request {
+  shape: rectangle
+  style.fill: "#E8F5E9"
+  style.stroke: "#2E7D32"
+  style.stroke-width: 3
+}
+
+before_invocation: Before Invocation\nHook {
+  shape: rectangle
+  style.fill: "#E3F2FD"
+  style.stroke: "#1976D2"
+  style.stroke-width: 3
+}
+
+llm_call: LLM Call {
+  shape: hexagon
+  style.fill: "#F3E5F5"
+  style.stroke: "#7B1FA2"
+  style.stroke-width: 3
+}
+
+before_tool: Before Tool Call\nHook {
+  shape: rectangle
+  style.fill: "#FFF3E0"
+  style.stroke: "#E65100"
+  style.stroke-width: 3
+}
+
+tool_execution: Tool Execution {
+  shape: rectangle
+  style.fill: "#FCE4EC"
+  style.stroke: "#C62828"
+  style.stroke-width: 3
+}
+
+after_tool: After Tool Call\nHook {
+  shape: rectangle
+  style.fill: "#FFF3E0"
+  style.stroke: "#E65100"
+  style.stroke-width: 3
+}
+
+decision: Cancel or Approve? {
+  shape: diamond
+  style.fill: "#E8EAF6"
+  style.stroke: "#3F51B5"
+  style.stroke-width: 3
+}
+
+canceled: Tool Canceled {
+  shape: rectangle
+  style.fill: "#FCE4EC"
+  style.stroke: "#C62828"
+  style.stroke-width: 3
+}
+
+after_invocation: After Invocation\nHook {
+  shape: rectangle
+  style.fill: "#E3F2FD"
+  style.stroke: "#1976D2"
+  style.stroke-width: 3
+}
+
+response: Response {
+  shape: rectangle
+  style.fill: "#E8F5E9"
+  style.stroke: "#2E7D32"
+  style.stroke-width: 3
+}
+
+# Connections
+user_request -> before_invocation: starts {
+  style.stroke: "#2E7D32"
+  style.stroke-width: 2
+}
+
+before_invocation -> llm_call: proceeds {
+  style.stroke: "#1976D2"
+  style.stroke-width: 2
+}
+
+llm_call -> before_tool: tool needed {
+  style.stroke: "#7B1FA2"
+  style.stroke-width: 2
+}
+
+before_tool -> decision: checks {
+  style.stroke: "#E65100"
+  style.stroke-width: 2
+}
+
+decision -> tool_execution: approved {
+  style.stroke: "#2E7D32"
+  style.stroke-width: 2
+}
+
+decision -> canceled: canceled {
+  style.stroke: "#C62828"
+  style.stroke-width: 2
+  style.stroke-dash: 5
+}
+
+tool_execution -> after_tool: completes {
+  style.stroke: "#E65100"
+  style.stroke-width: 2
+}
+
+after_tool -> after_invocation: continues {
+  style.stroke: "#1976D2"
+  style.stroke-width: 2
+}
+
+canceled -> after_invocation: continues {
+  style.stroke: "#C62828"
+  style.stroke-width: 2
+  style.stroke-dash: 5
+}
+
+after_invocation -> response: returns {
+  style.stroke: "#2E7D32"
+  style.stroke-width: 2
+}
+
+# Layout
+direction: down

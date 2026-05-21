@@ -1,23 +1,274 @@
-# Video 3: MCP Tools
+# Module 3: MCP Tools
 
-This video covers MCP (Model Context Protocol) — the standard for connecting agents to external tool servers. You'll see how to connect to remote HTTP servers, local stdio servers, control tool execution order, and use pre-built community tools.
+Connecting AI agents to external tool servers using the Model Context Protocol (MCP) — the standard for agent-tool integration.
+
+![MCP architecture showing agent, MCP client, remote HTTP server, local stdio server, and tool execution flow](images/mcp-architecture-flow.svg)
+
+---
+
+## What You'll Learn
+
+- **MCP Protocol** — Standard for connecting agents to tool servers (HTTP, stdio)
+- **Remote MCP servers** — Connect to hosted tool APIs via HTTPS
+- **Local MCP servers** — Spawn local tool processes via stdio
+- **Tool discovery** — How agents automatically discover available tools
+- **Tool execution control** — Sequential vs concurrent execution patterns
+- **Community tools** — Use pre-built tools from `strands-agents-tools`
+
+---
 
 ## Files
 
-- **mcp_http.py** — Connects to the AWS Knowledge MCP server (remote HTTP) and AWS Pricing MCP server (local stdio). Shows how agents discover and use tools from MCP servers.
-- **tool_executor.py** — Demonstrates sequential vs concurrent tool execution for controlling how multiple tool calls are handled.
-- **community_tools.py** — Uses pre-built tools from the `strands-agents-tools` package instead of writing your own.
+| File | Purpose |
+|------|---------|
+| [mcp_http.py](mcp_http.py) | Connect to remote AWS Knowledge MCP server (HTTP) and local AWS Pricing server (stdio) |
+| [tool_executor.py](tool_executor.py) | Control tool execution order: sequential vs concurrent |
+| [community_tools.py](community_tools.py) | Use pre-built tools from the community package |
 
-## Running
+---
+
+## Quick Start
 
 ```bash
-python mcp_http.py
-python tool_executor.py
-python community_tools.py
+# Install Strands and community tools
+pip install strands-agents strands-agents-tools
+
+# Run the MCP examples
+python3 mcp_http.py
+python3 tool_executor.py
+python3 community_tools.py
 ```
 
-## Notes
+**Prerequisites:** Python 3.10+, AWS credentials configured (for pricing MCP server).
 
-- For `community_tools.py`, install the tools package first: `pip install strands-agents-tools`
-- The MCP HTTP example requires network access to reach the remote server.
-- Local stdio MCP servers are spawned as subprocesses — check that any required servers are installed.
+---
+
+## How MCP Works
+
+MCP (Model Context Protocol) standardizes how AI agents discover and call external tools. Instead of hardcoding tool implementations in your agent code, you connect to MCP servers that expose tools over HTTP or stdio.
+
+**Architecture:**
+
+1. **Agent** — Your AI agent (powered by Strands)
+2. **MCP Client** — Strands SDK component that communicates with MCP servers
+3. **MCP Server** — Hosts tools and exposes them via HTTP or stdio
+4. **Tool Discovery** — Agent automatically discovers available tools from connected servers
+5. **Tool Execution** — Agent decides when to call tools and receives results
+
+**Two server types:**
+
+- **Remote (HTTP/HTTPS)** — Hosted tool APIs you connect to over the network
+- **Local (stdio)** — Local processes spawned as subprocesses (e.g., `uvx` commands)
+
+---
+
+## Example: Connect to Remote and Local MCP Servers
+
+```python
+from mcp import stdio_client, StdioServerParameters
+from mcp.client.streamable_http import streamablehttp_client
+from strands import Agent
+from strands.tools.mcp import MCPClient
+
+# Remote MCP server (HTTP)
+aws_knowledge = MCPClient(
+    lambda: streamablehttp_client("https://knowledge-mcp.global.api.aws"),
+    prefix="knowledge"
+)
+
+# Local MCP server (stdio)
+aws_pricing = MCPClient(
+    lambda: stdio_client(StdioServerParameters(
+        command="uvx",
+        args=["awslabs.aws-pricing-mcp-server@latest"],
+        env={
+            "AWS_PROFILE": os.environ.get("AWS_PROFILE", "default"),
+            "AWS_REGION": os.environ.get("AWS_REGION", "us-east-1"),
+        }
+    )),
+    prefix="pricing"
+)
+
+agent = Agent(tools=[aws_knowledge, aws_pricing])
+agent("How much does Lambda cost in us-east-1?")
+```
+
+The agent automatically discovers tools from both servers and uses them as needed.
+
+---
+
+## Remote MCP Servers (HTTP/HTTPS)
+
+Remote MCP servers are hosted APIs that expose tools over HTTP. The AWS Knowledge MCP server provides tools for AWS documentation, best practices, and architecture guidance.
+
+**Benefits:**
+- No local installation required
+- Centrally maintained and updated
+- Can serve multiple agents simultaneously
+
+**Connection pattern:**
+
+```python
+from mcp.client.streamable_http import streamablehttp_client
+from strands.tools.mcp import MCPClient
+
+mcp_client = MCPClient(
+    lambda: streamablehttp_client("https://your-mcp-server.com"),
+    prefix="server_name"
+)
+```
+
+---
+
+## Local MCP Servers (stdio)
+
+Local MCP servers run as subprocesses and communicate via stdio (standard input/output). The AWS Pricing MCP server runs locally but fetches real-time pricing data from AWS.
+
+**Benefits:**
+- Full control over server lifecycle
+- Can access local file system or resources
+- Useful for private or custom tools
+
+**Connection pattern:**
+
+```python
+from mcp import stdio_client, StdioServerParameters
+from strands.tools.mcp import MCPClient
+
+mcp_client = MCPClient(
+    lambda: stdio_client(StdioServerParameters(
+        command="uvx",
+        args=["package-name@latest"],
+        env={"KEY": "value"}
+    )),
+    prefix="server_name"
+)
+```
+
+The `uvx` command spawns the server as a subprocess. The agent communicates with it via stdin/stdout.
+
+---
+
+## Tool Execution Control
+
+By default, agents execute multiple tool calls concurrently for speed. For workflows where tool order matters, use `SequentialToolExecutor`.
+
+**Sequential execution:**
+
+```python
+from strands import Agent, tool
+from strands.tools.executors import SequentialToolExecutor
+
+@tool
+def step_one() -> str:
+    """Perform the first step of the workflow."""
+    return "Step one complete — file created."
+
+@tool
+def step_two() -> str:
+    """Perform the second step that depends on step one."""
+    return "Step two complete — file processed."
+
+agent = Agent(
+    tools=[step_one, step_two],
+    tool_executor=SequentialToolExecutor(),
+)
+agent("Run step one and then step two.")
+```
+
+The agent will execute `step_one` before `step_two`, guaranteeing order.
+
+**When to use sequential:**
+- Tool calls have dependencies (step 2 requires step 1's output)
+- External API has rate limits (can't parallelize)
+- Debugging tool execution order
+
+**When to use concurrent (default):**
+- Tools are independent
+- Speed is critical
+- No ordering requirements
+
+---
+
+## Community Tools
+
+The `strands-agents-tools` package is a **separate package** (not included in `strands-agents`) that provides pre-built tools for common tasks.
+
+**Installation:**
+
+```bash
+pip install strands-agents-tools
+```
+
+**Available tools:**
+- `calculator` — Mathematical calculations
+- `file_read` — Read file contents
+- `shell` — Execute shell commands
+- `http_request` — Make HTTP requests
+- `current_time` — Get current time
+- `web_search` — Search the web
+
+**Usage:**
+
+```python
+from strands import Agent
+from strands_tools import calculator, file_read, shell, http_request
+
+agent = Agent(tools=[calculator, file_read, shell, http_request])
+agent("What is 2 + 2, and what's in README.md?")
+```
+
+The agent automatically decides which tools to use based on the user's question.
+
+---
+
+## Key Concepts
+
+### MCP Tool Discovery
+
+When you connect an MCP server to an agent, the agent:
+
+1. Queries the server for available tools
+2. Reads tool schemas (name, description, parameters)
+3. Adds tools to its available tool set
+4. Uses LLM to decide when to call each tool
+
+You never manually register MCP tools — the agent discovers them automatically.
+
+### Tool Prefixes
+
+The `prefix` parameter namespaces tools from different servers:
+
+```python
+MCPClient(lambda: streamablehttp_client("https://..."), prefix="knowledge")
+```
+
+This prefixes all tools from that server with `knowledge_` to avoid naming conflicts.
+
+---
+
+## Troubleshooting
+
+| Issue | Solution |
+|-------|----------|
+| `424 Timeout` error on MCP tool calls | Tool took longer than 7 seconds. Use async patterns or increase timeout. |
+| `ModuleNotFoundError: No module named 'mcp'` | Install MCP client: `pip install mcp` |
+| `ModuleNotFoundError: No module named 'strands_tools'` | Install community tools: `pip install strands-agents-tools` |
+| Local MCP server fails to spawn | Check that `uvx` is installed and the package name is correct |
+| Agent doesn't use MCP tools | Check tool docstrings are clear. Use `agent.tools` to inspect discovered tools. |
+
+---
+
+## Next Steps
+
+Continue to [Module 4: Callbacks & Streaming](../04-callbacks-streaming/README.md) to learn how to stream agent responses in real-time and integrate with FastAPI for web applications.
+
+---
+
+## Resources
+
+- [Model Context Protocol Specification](https://modelcontextprotocol.io)
+- [Strands MCP Documentation](https://strandsagents.com/latest/tools/mcp/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
+- [AWS Knowledge MCP Server](https://knowledge-mcp.global.api.aws)
+- [AWS Pricing MCP Server](https://github.com/awslabs/aws-pricing-mcp-server)
+- [Strands Community Tools](https://github.com/strands-agents/tools-python)
