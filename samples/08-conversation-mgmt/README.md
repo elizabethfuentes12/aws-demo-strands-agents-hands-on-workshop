@@ -269,3 +269,21 @@ Sliding window is free (no LLM calls). Standard summarization costs depend on yo
 **Can I combine sliding window and summarization?**
 
 No, you choose one `conversation_manager` per agent. However, you can approximate a hybrid by using `SummarizingConversationManager` with aggressive settings: high `summary_ratio` (e.g., 0.5) and low `preserve_recent_messages` (e.g., 5). This summarizes aggressively and keeps only very recent messages, mimicking a tighter window while retaining some semantic compression. For most cases, pick one strategy based on the decision tree above.
+
+---
+
+## Contributing
+
+Contributions are welcome! See [CONTRIBUTING](../../CONTRIBUTING.md) for more information.
+
+---
+
+## Security
+
+If you discover a potential security issue in this project, notify AWS/Amazon Security via the [vulnerability reporting page](http://aws.amazon.com/security/vulnerability-reporting/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el). Please do **not** create a public GitHub issue.
+
+---
+
+## License
+
+This library is licensed under the MIT-0 License. See the [LICENSE](../../LICENSE) file for details.

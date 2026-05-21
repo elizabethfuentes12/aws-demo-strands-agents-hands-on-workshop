@@ -294,3 +294,21 @@ File session manager: limited by filesystem. S3 session manager: S3 object size 
 **Can I use environment-specific session IDs (dev vs prod)?**
 
 Yes. Include environment in the session ID or S3 prefix. Example: `session_id=f"dev-user-{user_id}"` for development, `session_id=f"prod-user-{user_id}"` for production. Or use S3 prefix: `prefix="dev/"` vs `prefix="prod/"`. This keeps dev and prod sessions separate even if they share the same S3 bucket.
+
+---
+
+## Contributing
+
+Contributions are welcome! See [CONTRIBUTING](../../CONTRIBUTING.md) for more information.
+
+---
+
+## Security
+
+If you discover a potential security issue in this project, notify AWS/Amazon Security via the [vulnerability reporting page](http://aws.amazon.com/security/vulnerability-reporting/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el). Please do **not** create a public GitHub issue.
+
+---
+
+## License
+
+This library is licensed under the MIT-0 License. See the [LICENSE](../../LICENSE) file for details.

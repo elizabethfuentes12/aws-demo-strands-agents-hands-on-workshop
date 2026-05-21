@@ -1,0 +1,38 @@
+direction: right
+
+user: User Request {
+  shape: rectangle
+  style.fill: "#E3F2FD"
+  style.stroke: "#1976D2"
+}
+
+orchestrator: Orchestrator Agent\n(Writer) {
+  shape: hexagon
+  style.fill: "#F3E5F5"
+  style.stroke: "#7B1FA2"
+}
+
+specialist: Specialist Agent\n(Researcher) {
+  shape: hexagon
+  style.fill: "#E8F5E9"
+  style.stroke: "#2E7D32"
+}
+
+tools: Tools\n(HTTP, Calculator) {
+  shape: cylinder
+  style.fill: "#FFF3E0"
+  style.stroke: "#E65100"
+}
+
+response: Final Response {
+  shape: rectangle
+  style.fill: "#E3F2FD"
+  style.stroke: "#1976D2"
+}
+
+user -> orchestrator: Task
+orchestrator -> specialist: Delegate subtask
+specialist -> tools: Execute
+tools -> specialist: Result
+specialist -> orchestrator: Findings
+orchestrator -> response: Synthesize

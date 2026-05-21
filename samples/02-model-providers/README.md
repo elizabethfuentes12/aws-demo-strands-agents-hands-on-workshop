@@ -8,10 +8,10 @@ Swap between Amazon Bedrock, Anthropic, OpenAI, and Ollama without changing agen
 
 ## What You'll Learn
 
-- **Provider flexibility** — Change model providers by swapping one parameter
-- **Provider comparison** — Understand tradeoffs between Bedrock, Anthropic, OpenAI, Ollama
-- **Configuration** — Set up credentials and parameters for each provider
-- **Cost optimization** — Choose the right provider for your use case
+- **Provider flexibility** - Change model providers by swapping one parameter
+- **Provider comparison** - Understand tradeoffs between Bedrock, Anthropic, OpenAI, Ollama
+- **Configuration** - Set up credentials and parameters for each provider
+- **Cost optimization** - Choose the right provider for your use case
 
 ---
 
@@ -54,7 +54,7 @@ python3 model_providers.py
 
 ## How It Works
 
-Strands is **model-agnostic**. The same agent code works with any provider — only the `model=` parameter changes.
+Strands is **model-agnostic**. The same agent code works with any provider - only the `model=` parameter changes.
 
 ### Example: Bedrock (AWS)
 
@@ -117,9 +117,9 @@ BedrockModel(
 ```
 
 **Available models:**
-- `claude-sonnet-4` — Balanced performance
-- `claude-opus-4` — Most capable
-- `claude-haiku-4` — Fastest, cheapest
+- `claude-sonnet-4` - Balanced performance
+- `claude-opus-4` - Most capable
+- `claude-haiku-4` - Fastest, cheapest
 
 ### Anthropic Direct
 
@@ -189,9 +189,9 @@ agent("Your prompt here")
 ```
 
 This means:
-- **No vendor lock-in** — Switch providers anytime
-- **Easy testing** — Compare models without code changes
-- **Flexibility** — Use different providers for different environments
+- **No vendor lock-in** - Switch providers anytime
+- **Easy testing** - Compare models without code changes
+- **Flexibility** - Use different providers for different environments
 
 ### Provider Selection Criteria
 
@@ -267,3 +267,21 @@ Anthropic Direct typically has lowest latency (direct connection, latest infrast
 **How do I choose between providers?**
 
 Use Bedrock for AWS integration and compliance. Use Anthropic Direct for latest models and lowest latency. Use OpenAI if you need GPT-4. Use Ollama for local development or cost control.
+
+---
+
+## Contributing
+
+Contributions are welcome! See [CONTRIBUTING](../../CONTRIBUTING.md) for more information.
+
+---
+
+## Security
+
+If you discover a potential security issue in this project, notify AWS/Amazon Security via the [vulnerability reporting page](http://aws.amazon.com/security/vulnerability-reporting/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el). Please do **not** create a public GitHub issue.
+
+---
+
+## License
+
+This library is licensed under the MIT-0 License. See the [LICENSE](../../LICENSE) file for details.

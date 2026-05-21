@@ -1,6 +1,6 @@
 # Module 3: MCP Tools
 
-Connecting AI agents to external tool servers using the Model Context Protocol (MCP) — the standard for agent-tool integration.
+Connecting AI agents to external tool servers using the Model Context Protocol (MCP) - the standard for agent-tool integration.
 
 ![MCP architecture showing agent, MCP client, remote HTTP server, local stdio server, and tool execution flow](images/mcp-architecture-flow.svg)
 
@@ -8,12 +8,12 @@ Connecting AI agents to external tool servers using the Model Context Protocol (
 
 ## What You'll Learn
 
-- **MCP Protocol** — Standard for connecting agents to tool servers (HTTP, stdio)
-- **Remote MCP servers** — Connect to hosted tool APIs via HTTPS
-- **Local MCP servers** — Spawn local tool processes via stdio
-- **Tool discovery** — How agents automatically discover available tools
-- **Tool execution control** — Sequential vs concurrent execution patterns
-- **Community tools** — Use pre-built tools from `strands-agents-tools`
+- **MCP Protocol** - Standard for connecting agents to tool servers (HTTP, stdio)
+- **Remote MCP servers** - Connect to hosted tool APIs via HTTPS
+- **Local MCP servers** - Spawn local tool processes via stdio
+- **Tool discovery** - How agents automatically discover available tools
+- **Tool execution control** - Sequential vs concurrent execution patterns
+- **Community tools** - Use pre-built tools from `strands-agents-tools`
 
 ---
 
@@ -49,16 +49,16 @@ MCP (Model Context Protocol) standardizes how AI agents discover and call extern
 
 **Architecture:**
 
-1. **Agent** — Your AI agent (powered by Strands)
-2. **MCP Client** — Strands SDK component that communicates with MCP servers
-3. **MCP Server** — Hosts tools and exposes them via HTTP or stdio
-4. **Tool Discovery** — Agent automatically discovers available tools from connected servers
-5. **Tool Execution** — Agent decides when to call tools and receives results
+1. **Agent** - Your AI agent (powered by Strands)
+2. **MCP Client** - Strands SDK component that communicates with MCP servers
+3. **MCP Server** - Hosts tools and exposes them via HTTP or stdio
+4. **Tool Discovery** - Agent automatically discovers available tools from connected servers
+5. **Tool Execution** - Agent decides when to call tools and receives results
 
 **Two server types:**
 
-- **Remote (HTTP/HTTPS)** — Hosted tool APIs you connect to over the network
-- **Local (stdio)** — Local processes spawned as subprocesses (e.g., `uvx` commands)
+- **Remote (HTTP/HTTPS)** - Hosted tool APIs you connect to over the network
+- **Local (stdio)** - Local processes spawned as subprocesses (e.g., `uvx` commands)
 
 ---
 
@@ -162,12 +162,12 @@ from strands.tools.executors import SequentialToolExecutor
 @tool
 def step_one() -> str:
     """Perform the first step of the workflow."""
-    return "Step one complete — file created."
+    return "Step one complete - file created."
 
 @tool
 def step_two() -> str:
     """Perform the second step that depends on step one."""
-    return "Step two complete — file processed."
+    return "Step two complete - file processed."
 
 agent = Agent(
     tools=[step_one, step_two],
@@ -201,12 +201,12 @@ pip install strands-agents-tools
 ```
 
 **Available tools:**
-- `calculator` — Mathematical calculations
-- `file_read` — Read file contents
-- `shell` — Execute shell commands
-- `http_request` — Make HTTP requests
-- `current_time` — Get current time
-- `web_search` — Search the web
+- `calculator` - Mathematical calculations
+- `file_read` - Read file contents
+- `shell` - Execute shell commands
+- `http_request` - Make HTTP requests
+- `current_time` - Get current time
+- `web_search` - Search the web
 
 **Usage:**
 
@@ -233,7 +233,7 @@ When you connect an MCP server to an agent, the agent:
 3. Adds tools to its available tool set
 4. Uses LLM to decide when to call each tool
 
-You never manually register MCP tools — the agent discovers them automatically.
+You never manually register MCP tools - the agent discovers them automatically.
 
 ### Tool Prefixes
 
@@ -294,3 +294,21 @@ No. `strands-agents-tools` is a **separate package** you must install (`pip inst
 **Can I create my own MCP server?**
 
 Yes. MCP servers can be built in any language that supports HTTP or stdio. See the MCP specification for implementation details.
+
+---
+
+## Contributing
+
+Contributions are welcome! See [CONTRIBUTING](../../CONTRIBUTING.md) for more information.
+
+---
+
+## Security
+
+If you discover a potential security issue in this project, notify AWS/Amazon Security via the [vulnerability reporting page](http://aws.amazon.com/security/vulnerability-reporting/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el). Please do **not** create a public GitHub issue.
+
+---
+
+## License
+
+This library is licensed under the MIT-0 License. See the [LICENSE](../../LICENSE) file for details.

@@ -8,12 +8,12 @@ Real-time streaming agent responses and integrating with web frameworks like Fas
 
 ## What You'll Learn
 
-- **Default streaming** — How agents stream text to terminal by default
-- **Custom callback handlers** — Intercept and route agent events
-- **Silent mode** — Run agents programmatically without output
-- **FastAPI integration** — Build real-time HTTP streaming endpoints
-- **Event types** — Understanding data chunks, tool calls, messages, and results
-- **Production patterns** — Async streaming for web applications
+- **Default streaming** - How agents stream text to terminal by default
+- **Custom callback handlers** - Intercept and route agent events
+- **Silent mode** - Run agents programmatically without output
+- **FastAPI integration** - Build real-time HTTP streaming endpoints
+- **Event types** - Understanding data chunks, tool calls, messages, and results
+- **Production patterns** - Async streaming for web applications
 
 ---
 
@@ -49,7 +49,7 @@ curl -X POST http://localhost:8000/stream \
 
 ## How Streaming Works
 
-By default, Strands agents stream responses in real time. As the LLM generates text, it flows directly to stdout. This is handled by a **callback handler** — a function called for every event the agent produces.
+By default, Strands agents stream responses in real time. As the LLM generates text, it flows directly to stdout. This is handled by a **callback handler** - a function called for every event the agent produces.
 
 **Event flow:**
 
@@ -105,7 +105,7 @@ agent = Agent(
 agent("What is 2 to the power of 16, minus 1?")
 ```
 
-This buffers text and only shows complete messages — useful for chat interfaces where you want polished responses instead of raw streaming fragments.
+This buffers text and only shows complete messages - useful for chat interfaces where you want polished responses instead of raw streaming fragments.
 
 ---
 
@@ -258,3 +258,21 @@ Minimal. Streaming sends text as it's generated, so total time is similar to non
 **Do I need FastAPI for production streaming?**
 
 No. Any async-capable web framework works (FastAPI, Starlette, aiohttp). The pattern is: async generator → streaming response.
+
+---
+
+## Contributing
+
+Contributions are welcome! See [CONTRIBUTING](../../CONTRIBUTING.md) for more information.
+
+---
+
+## Security
+
+If you discover a potential security issue in this project, notify AWS/Amazon Security via the [vulnerability reporting page](http://aws.amazon.com/security/vulnerability-reporting/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el). Please do **not** create a public GitHub issue.
+
+---
+
+## License
+
+This library is licensed under the MIT-0 License. See the [LICENSE](../../LICENSE) file for details.

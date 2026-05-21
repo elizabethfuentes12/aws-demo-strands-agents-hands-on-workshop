@@ -8,12 +8,12 @@ Intercepting and controlling tool execution with approval workflows, rate limite
 
 ## What You'll Learn
 
-- **Lifecycle hooks** — Intercept agent behavior at key moments
-- **Before tool call hooks** — Approve, modify, or cancel tool execution
-- **After tool call hooks** — Inspect or modify tool results
-- **Interrupt pattern** — Pause execution for user approval
-- **Rate limiting** — Enforce maximum tool call limits
-- **Custom validation** — Add business logic to tool execution
+- **Lifecycle hooks** - Intercept agent behavior at key moments
+- **Before tool call hooks** - Approve, modify, or cancel tool execution
+- **After tool call hooks** - Inspect or modify tool results
+- **Interrupt pattern** - Pause execution for user approval
+- **Rate limiting** - Enforce maximum tool call limits
+- **Custom validation** - Add business logic to tool execution
 
 ---
 
@@ -61,10 +61,10 @@ Lifecycle hooks are callback functions that run at specific points during agent 
 
 These hooks run **before** a tool executes. You can:
 
-- **Approve** — Allow the tool to run
-- **Cancel** — Block execution with a custom message
-- **Interrupt** — Pause and ask for user input
-- **Modify** — Change tool parameters (advanced)
+- **Approve** - Allow the tool to run
+- **Cancel** - Block execution with a custom message
+- **Interrupt** - Pause and ask for user input
+- **Modify** - Change tool parameters (advanced)
 
 **Example: Delete approval**
 
@@ -79,7 +79,7 @@ def delete_file(path: str) -> str:
     return f"Deleted {path}"
 
 class DeleteApprovalHook(HookProvider):
-    """Only intercepts delete operations — all other file tools run freely."""
+    """Only intercepts delete operations - all other file tools run freely."""
     
     def register_hooks(self, registry: HookRegistry) -> None:
         registry.add_callback(BeforeToolCallEvent, self.check_delete)
@@ -186,9 +186,9 @@ This hook tracks calls per tool name and cancels execution after 3 calls. The ag
 
 These hooks run **after** a tool completes. You can:
 
-- **Inspect results** — Log or analyze tool output
-- **Modify results** — Change what the agent sees
-- **Add metadata** — Attach timing or cost information
+- **Inspect results** - Log or analyze tool output
+- **Modify results** - Change what the agent sees
+- **Add metadata** - Attach timing or cost information
 
 **Example: Logging**
 
@@ -252,7 +252,7 @@ This keeps hooks modular and reusable.
 | Hook doesn't run | Check that `HookProvider` is added to `Agent(hooks=[...])` |
 | Tool runs despite cancel | Ensure `event.cancel_tool` is set with a non-empty string |
 | Interrupt loop never ends | Check that `interruptResponse` includes correct `interruptId` |
-| Hook errors silently | Hooks run in agent loop — errors are caught and logged, check output |
+| Hook errors silently | Hooks run in agent loop - errors are caught and logged, check output |
 
 ---
 
@@ -280,7 +280,7 @@ Use hooks when you need to intercept or control existing tools (approval workflo
 
 **Do hooks affect agent performance?**
 
-Minimal impact. Hooks run synchronously during tool execution, so a slow hook will slow down the agent. Keep hook logic fast — if you need expensive operations (database writes, API calls), consider running them asynchronously or after the agent finishes.
+Minimal impact. Hooks run synchronously during tool execution, so a slow hook will slow down the agent. Keep hook logic fast - if you need expensive operations (database writes, API calls), consider running them asynchronously or after the agent finishes.
 
 **Can I add multiple hooks to the same agent?**
 
@@ -289,3 +289,21 @@ Yes. Hooks are processed in the order you add them to the `Agent(hooks=[...])` l
 **How do I handle errors in hooks?**
 
 Hook errors are caught by the agent loop and logged, but they don't stop execution. If a hook crashes, the agent continues as if the hook didn't run. To debug, add explicit error logging inside your hook callbacks, or wrap your logic in try/except blocks.
+
+---
+
+## Contributing
+
+Contributions are welcome! See [CONTRIBUTING](../../CONTRIBUTING.md) for more information.
+
+---
+
+## Security
+
+If you discover a potential security issue in this project, notify AWS/Amazon Security via the [vulnerability reporting page](http://aws.amazon.com/security/vulnerability-reporting/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el). Please do **not** create a public GitHub issue.
+
+---
+
+## License
+
+This library is licensed under the MIT-0 License. See the [LICENSE](../../LICENSE) file for details.

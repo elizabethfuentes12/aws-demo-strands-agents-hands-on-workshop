@@ -8,12 +8,12 @@ Packaging reusable agent components and loading instructions on demand with the 
 
 ## What You'll Learn
 
-- **Plugins** — Bundle tools, hooks, and initialization logic together
-- **Skills pattern** — Load instructions on demand instead of upfront
-- **AgentSkills plugin** — Built-in skills loader
-- **Skill definitions** — Markdown files with step-by-step instructions
-- **Progressive disclosure** — Reduce system prompt bloat
-- **Modular design** — Package and reuse agent components
+- **Plugins** - Bundle tools, hooks, and initialization logic together
+- **Skills pattern** - Load instructions on demand instead of upfront
+- **AgentSkills plugin** - Built-in skills loader
+- **Skill definitions** - Markdown files with step-by-step instructions
+- **Progressive disclosure** - Reduce system prompt bloat
+- **Modular design** - Package and reuse agent components
 
 ---
 
@@ -49,9 +49,9 @@ python3 customer_service.py
 
 Plugins are reusable packages that extend agent behavior. A plugin can bundle:
 
-- **Tools** — Functions the agent can call
-- **Hooks** — Lifecycle callbacks for validation or logging
-- **Initialization logic** — Setup code that runs when the plugin loads
+- **Tools** - Functions the agent can call
+- **Hooks** - Lifecycle callbacks for validation or logging
+- **Initialization logic** - Setup code that runs when the plugin loads
 
 **Example: Custom plugin**
 
@@ -86,10 +86,10 @@ Skills are **markdown files** containing step-by-step instructions for specific 
 
 **Benefits:**
 
-- **Reduce prompt bloat** — Only load relevant instructions
-- **Easier maintenance** — Update one skill file instead of a monolithic prompt
-- **Clear separation** — Each skill is a standalone workflow
-- **Version control friendly** — Markdown files track changes cleanly
+- **Reduce prompt bloat** - Only load relevant instructions
+- **Easier maintenance** - Update one skill file instead of a monolithic prompt
+- **Clear separation** - Each skill is a standalone workflow
+- **Version control friendly** - Markdown files track changes cleanly
 
 **Skill file structure:**
 
@@ -105,10 +105,10 @@ Follow these steps when a customer requests a refund:
 
 1. **Look up the customer** using `lookup_customer` to verify their identity
 2. **Get the order details** using `get_order_history` to find the specific order
-3. **Check the return window** — orders are eligible within 30 days of delivery
+3. **Check the return window** - orders are eligible within 30 days of delivery
 4. **Confirm the refund** with the customer before processing
 5. **Process the refund** using `process_refund`
-6. **Set expectations** — refunds take 3-5 business days
+6. **Set expectations** - refunds take 3-5 business days
 
 ## Important Notes
 - Never process a refund without confirming details first
@@ -137,10 +137,10 @@ agent = Agent(
 
 **How it works:**
 
-1. **Discovery** — Plugin scans `./skills` folder for subdirectories containing `skill.md` files
-2. **Registration** — Each skill becomes available as a tool the agent can activate
-3. **On-demand loading** — When agent activates a skill, instructions load into context
-4. **Guided execution** — Agent follows skill instructions step-by-step
+1. **Discovery** - Plugin scans `./skills` folder for subdirectories containing `skill.md` files
+2. **Registration** - Each skill becomes available as a tool the agent can activate
+3. **On-demand loading** - When agent activates a skill, instructions load into context
+4. **Guided execution** - Agent follows skill instructions step-by-step
 
 ---
 
@@ -160,9 +160,9 @@ skills/
 
 Each skill is in its own folder with a `skill.md` file containing:
 
-- **Frontmatter** — YAML metadata (name, description)
-- **Instructions** — Markdown content with numbered steps
-- **Notes** — Edge cases, warnings, special handling
+- **Frontmatter** - YAML metadata (name, description)
+- **Instructions** - Markdown content with numbered steps
+- **Notes** - Edge cases, warnings, special handling
 
 ---
 
@@ -184,7 +184,7 @@ Follow these steps when a customer requests a refund:
 
 2. **Get the order details** using `get_order_history` to find the specific order they want refunded.
 
-3. **Check the return window.** Orders are eligible for a refund within 30 days of delivery. Use the delivered_date from the order data to determine eligibility — do not ask the customer for this information.
+3. **Check the return window.** Orders are eligible for a refund within 30 days of delivery. Use the delivered_date from the order data to determine eligibility - do not ask the customer for this information.
 
 4. **Confirm the refund** with the customer. Briefly state the order ID, item, and refund amount, then ask for a yes/no to proceed. Keep it short.
 
@@ -287,3 +287,21 @@ When you add `AgentSkills(skills=["./skills"])` to your agent's plugins, the plu
 **Can I use skills with other frameworks besides Strands?**
 
 The Skills pattern is defined by the [Agent Skills Specification](https://agentskills.io) and is framework-agnostic. Strands provides the `AgentSkills` plugin for convenience, but you can implement the same pattern in LangGraph, AutoGen, or custom agent frameworks by loading markdown files and injecting them into context when needed.
+
+---
+
+## Contributing
+
+Contributions are welcome! See [CONTRIBUTING](../../CONTRIBUTING.md) for more information.
+
+---
+
+## Security
+
+If you discover a potential security issue in this project, notify AWS/Amazon Security via the [vulnerability reporting page](http://aws.amazon.com/security/vulnerability-reporting/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el). Please do **not** create a public GitHub issue.
+
+---
+
+## License
+
+This library is licensed under the MIT-0 License. See the [LICENSE](../../LICENSE) file for details.

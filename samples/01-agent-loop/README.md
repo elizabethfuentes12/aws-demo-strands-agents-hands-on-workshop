@@ -8,10 +8,10 @@ Understanding how AI agents process requests and generate responses through an i
 
 ## What You'll Learn
 
-- **Agent loop fundamentals** — How agents receive input, process with LLM, and generate responses
-- **Tool integration** — Extending agents with custom functions
-- **Message inspection** — Understanding conversation history
-- **Metrics tracking** — Monitoring token usage and latency
+- **Agent loop fundamentals** - How agents receive input, process with LLM, and generate responses
+- **Tool integration** - Extending agents with custom functions
+- **Message inspection** - Understanding conversation history
+- **Metrics tracking** - Monitoring token usage and latency
 
 ---
 
@@ -206,3 +206,21 @@ Tools are functions the agent can call (like `calculator` or `http_request`). Sk
 - [Strands Agents Documentation](https://strandsagents.com/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
 - [Strands GitHub](https://github.com/strands-agents/sdk-python)
 - [Agent Skills Specification](https://agentskills.io)
+
+---
+
+## Contributing
+
+Contributions are welcome! See [CONTRIBUTING](../../CONTRIBUTING.md) for more information.
+
+---
+
+## Security
+
+If you discover a potential security issue in this project, notify AWS/Amazon Security via the [vulnerability reporting page](http://aws.amazon.com/security/vulnerability-reporting/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el). Please do **not** create a public GitHub issue.
+
+---
+
+## License
+
+This library is licensed under the MIT-0 License. See the [LICENSE](../../LICENSE) file for details.

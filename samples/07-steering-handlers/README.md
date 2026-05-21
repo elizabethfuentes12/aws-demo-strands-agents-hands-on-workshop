@@ -283,3 +283,21 @@ The agent's `max_cycles` parameter controls this. Default is typically 25 cycles
 **Do steering handlers work with multi-agent systems?**
 
 Yes. Each agent has its own steering handlers. In a delegation pattern, the parent agent's handlers don't affect child agents. In a graph pattern, each node can have its own handlers.
+
+---
+
+## Contributing
+
+Contributions are welcome! See [CONTRIBUTING](../../CONTRIBUTING.md) for more information.
+
+---
+
+## Security
+
+If you discover a potential security issue in this project, notify AWS/Amazon Security via the [vulnerability reporting page](http://aws.amazon.com/security/vulnerability-reporting/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el). Please do **not** create a public GitHub issue.
+
+---
+
+## License
+
+This library is licensed under the MIT-0 License. See the [LICENSE](../../LICENSE) file for details.
