@@ -22,10 +22,10 @@ Packaging reusable agent components and loading instructions on demand with the 
 | File | Purpose |
 |------|---------|
 | [customer_service.py](customer_service.py) | Customer service agent using AgentSkills plugin |
-| [skills/refund-processing/skill.md](skills/refund-processing/skill.md) | Step-by-step refund processing instructions |
-| [skills/order-tracking/skill.md](skills/order-tracking/skill.md) | Order tracking workflow |
-| [skills/account-troubleshooting/skill.md](skills/account-troubleshooting/skill.md) | Account issue resolution steps |
-| [skills/pdf-processing/skill.md](skills/pdf-processing/skill.md) | PDF document handling instructions |
+| [skills/refund-processing/SKILL.md](skills/refund-processing/SKILL.md) | Step-by-step refund processing instructions |
+| [skills/order-tracking/SKILL.md](skills/order-tracking/SKILL.md) | Order tracking workflow |
+| [skills/account-troubleshooting/SKILL.md](skills/account-troubleshooting/SKILL.md) | Account issue resolution steps |
+| [skills/pdf-processing/SKILL.md](skills/pdf-processing/SKILL.md) | PDF document handling instructions |
 
 ---
 
@@ -137,7 +137,7 @@ agent = Agent(
 
 **How it works:**
 
-1. **Discovery** - Plugin scans `./skills` folder for subdirectories containing `skill.md` files
+1. **Discovery** - Plugin scans `./skills` folder for subdirectories containing `SKILL.md` files
 2. **Registration** - Each skill becomes available as a tool the agent can activate
 3. **On-demand loading** - When agent activates a skill, instructions load into context
 4. **Guided execution** - Agent follows skill instructions step-by-step
@@ -149,16 +149,16 @@ agent = Agent(
 ```
 skills/
 ├── refund-processing/
-│   └── skill.md
+│   └── SKILL.md
 ├── order-tracking/
-│   └── skill.md
+│   └── SKILL.md
 ├── account-troubleshooting/
-│   └── skill.md
+│   └── SKILL.md
 └── pdf-processing/
-    └── skill.md
+    └── SKILL.md
 ```
 
-Each skill is in its own folder with a `skill.md` file containing:
+Each skill is in its own folder with a `SKILL.md` file containing:
 
 - **Frontmatter** - YAML metadata (name, description)
 - **Instructions** - Markdown content with numbered steps
@@ -168,7 +168,7 @@ Each skill is in its own folder with a `skill.md` file containing:
 
 ## Example: Refund Processing Skill
 
-From `skills/refund-processing/skill.md`:
+From `skills/refund-processing/SKILL.md`:
 
 ```markdown
 ---
@@ -247,7 +247,7 @@ The agent only loads the refund skill when needed, keeping context focused.
 
 | Issue | Solution |
 |-------|----------|
-| Skills not loading | Check that `skill.md` files exist in subdirectories under `./skills` |
+| Skills not loading | Check that `SKILL.md` files exist in subdirectories under `./skills` |
 | Agent doesn't activate skills | Ensure `AgentSkills` plugin is in `Agent(plugins=[...])` |
 | Skill instructions too long | Break into smaller sub-skills with clear boundaries |
 | Agent skips steps | Make instructions more explicit ("DO X before Y") |
@@ -278,11 +278,11 @@ Use skills when you have multiple distinct workflows (refunds, order tracking, t
 
 **What's the format of a skill file?**
 
-Skills are markdown files with YAML frontmatter. The frontmatter contains `name` and `description` fields. The body contains step-by-step instructions in markdown format. Skills can include numbered lists, code examples, notes, and warnings. See `skills/refund-processing/skill.md` for a complete example.
+Skills are markdown files with YAML frontmatter. The frontmatter contains `name` and `description` fields. The body contains step-by-step instructions in markdown format. Skills can include numbered lists, code examples, notes, and warnings. See `skills/refund-processing/SKILL.md` for a complete example.
 
 **How does the agent discover available skills?**
 
-When you add `AgentSkills(skills=["./skills"])` to your agent's plugins, the plugin scans the `./skills` directory for subdirectories containing `skill.md` files. Each skill becomes available as a tool the agent can activate. The skill's `description` field from the frontmatter is used as the tool docstring, so the LLM can decide when to activate it.
+When you add `AgentSkills(skills=["./skills"])` to your agent's plugins, the plugin scans the `./skills` directory for subdirectories containing `SKILL.md` files. Each skill becomes available as a tool the agent can activate. The skill's `description` field from the frontmatter is used as the tool docstring, so the LLM can decide when to activate it.
 
 **Can I use skills with other frameworks besides Strands?**
 

@@ -106,20 +106,6 @@ Shows the complete conversation including:
 - Assistant responses
 - Tool calls and results
 
-### View Metrics
-
-```python
-print(result.metrics.get_summary())
-print(f"Total cycles: {result.metrics.get_summary()['total_cycles']}")
-print(f"Total tokens: {result.metrics.accumulated_usage['totalTokens']}")
-print(f"Duration: {sum(result.metrics.cycle_durations):.2f}s")
-```
-
-Metrics help you:
-- Estimate API costs
-- Optimize prompt design
-- Debug performance issues
-
 ---
 
 ## Key Concepts
