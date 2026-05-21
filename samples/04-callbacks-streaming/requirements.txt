@@ -1,4 +1,4 @@
 strands-agents
-strands-tools
+strands-agents-tools
 fastapi
 uvicorn

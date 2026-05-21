@@ -1,3 +1,3 @@
 strands-agents
-strands-tools
+strands-agents-tools
 strands-agents-evals

@@ -1,2 +1,2 @@
 strands-agents
-strands-tools
+strands-agents-tools
