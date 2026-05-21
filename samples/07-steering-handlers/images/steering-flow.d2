@@ -1,0 +1,51 @@
+direction: right
+
+user_request: User Request {
+  shape: rectangle
+  style.fill: "#E3F2FD"
+  style.stroke: "#1976D2"
+}
+
+agent: Agent {
+  shape: hexagon
+  style.fill: "#F3E5F5"
+  style.stroke: "#7B1FA2"
+}
+
+llm_processing: LLM Processing {
+  shape: rectangle
+  style.fill: "#FFF3E0"
+  style.stroke: "#E65100"
+}
+
+steering: Steering Handler {
+  shape: diamond
+  style.fill: "#FCE4EC"
+  style.stroke: "#C62828"
+}
+
+tool_execution: Tool Execution {
+  shape: rectangle
+  style.fill: "#E8F5E9"
+  style.stroke: "#2E7D32"
+}
+
+response: Response {
+  shape: rectangle
+  style.fill: "#E3F2FD"
+  style.stroke: "#1976D2"
+}
+
+inject_guidance: Inject Guidance {
+  shape: rectangle
+  style.fill: "#FFEBEE"
+  style.stroke: "#D32F2F"
+}
+
+user_request -> agent
+agent -> llm_processing
+llm_processing -> steering
+steering -> tool_execution: Pass
+steering -> inject_guidance: Guide
+tool_execution -> response
+inject_guidance -> llm_processing: Re-process
