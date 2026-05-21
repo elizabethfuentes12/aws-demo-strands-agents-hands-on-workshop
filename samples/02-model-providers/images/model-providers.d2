@@ -1,0 +1,65 @@
+title: Model-Agnostic Agent Architecture {
+  near: top-center
+  shape: text
+  style.font-size: 24
+  style.bold: true
+}
+
+agent: Agent\n(Your Code) {
+  shape: hexagon
+  style.fill: "#E3F2FD"
+  style.stroke: "#1976D2"
+  style.stroke-width: 3
+}
+
+bedrock: Amazon Bedrock\n(Claude, Llama, etc.) {
+  shape: rectangle
+  style.fill: "#FFF3E0"
+  style.stroke: "#E65100"
+  style.stroke-width: 3
+}
+
+anthropic: Anthropic Direct\n(Latest Claude) {
+  shape: rectangle
+  style.fill: "#F3E5F5"
+  style.stroke: "#7B1FA2"
+  style.stroke-width: 3
+}
+
+openai: OpenAI\n(GPT-4, GPT-4o) {
+  shape: rectangle
+  style.fill: "#E8F5E9"
+  style.stroke: "#2E7D32"
+  style.stroke-width: 3
+}
+
+ollama: Ollama\n(Local Models) {
+  shape: rectangle
+  style.fill: "#FCE4EC"
+  style.stroke: "#C62828"
+  style.stroke-width: 3
+}
+
+# Connections
+agent -> bedrock: model=BedrockModel() {
+  style.stroke: "#E65100"
+  style.stroke-width: 2
+}
+
+agent -> anthropic: model=AnthropicModel() {
+  style.stroke: "#7B1FA2"
+  style.stroke-width: 2
+}
+
+agent -> openai: model=OpenAIModel() {
+  style.stroke: "#2E7D32"
+  style.stroke-width: 2
+}
+
+agent -> ollama: model=OllamaModel() {
+  style.stroke: "#C62828"
+  style.stroke-width: 2
+}
+
+# Layout
+direction: down
