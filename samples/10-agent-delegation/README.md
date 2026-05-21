@@ -29,6 +29,9 @@ Hierarchical multi-agent systems - orchestrator agents delegate subtasks to spec
 ## Quick Start
 
 ```bash
+# Install dependencies
+pip install -r requirements.txt
+
 # Simple delegation (agent passed directly)
 python3 simple_delegation.py
 

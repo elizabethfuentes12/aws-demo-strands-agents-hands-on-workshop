@@ -32,6 +32,9 @@ Packaging reusable agent components and loading instructions on demand with the 
 ## Quick Start
 
 ```bash
+# Install dependencies
+pip install -r requirements.txt
+
 # Run the customer service agent
 python3 customer_service.py
 ```

@@ -32,6 +32,9 @@ Dynamically modifying agent behavior mid-execution with context-aware steering l
 ## Quick Start
 
 ```bash
+# Install dependencies
+pip install -r requirements.txt
+
 # Run the customer service agent with steering
 python3 customer_service_steering.py
 ```

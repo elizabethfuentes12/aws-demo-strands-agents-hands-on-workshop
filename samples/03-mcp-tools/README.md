@@ -30,8 +30,8 @@ Connecting AI agents to external tool servers using the Model Context Protocol (
 ## Quick Start
 
 ```bash
-# Install Strands and community tools
-pip install strands-agents strands-agents-tools
+# Install dependencies
+pip install -r requirements.txt
 
 # Run the MCP examples
 python3 mcp_http.py

@@ -28,6 +28,9 @@ Understanding how AI agents process requests and generate responses through an i
 ## Quick Start
 
 ```bash
+# Install dependencies
+pip install -r requirements.txt
+
 # Run the simplest agent
 python3 simple_agent.py
 

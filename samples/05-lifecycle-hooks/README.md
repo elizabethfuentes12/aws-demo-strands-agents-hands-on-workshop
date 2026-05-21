@@ -29,6 +29,9 @@ Intercepting and controlling tool execution with approval workflows, rate limite
 ## Quick Start
 
 ```bash
+# Install dependencies
+pip install -r requirements.txt
+
 # Run the file manager with delete approval
 python3 approval_interrupt.py
 

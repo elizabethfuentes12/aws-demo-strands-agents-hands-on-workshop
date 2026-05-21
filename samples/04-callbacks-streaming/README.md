@@ -29,6 +29,9 @@ Real-time streaming agent responses and integrating with web frameworks like Fas
 ## Quick Start
 
 ```bash
+# Install dependencies
+pip install -r requirements.txt
+
 # Run callback examples
 python3 callbacks_streaming.py
 
@@ -41,7 +44,7 @@ curl -X POST http://localhost:8000/stream \
     -d '{"prompt": "What is 1024 * 768?"}'
 ```
 
-**Prerequisites:** Python 3.10+, `pip install fastapi uvicorn strands-agents strands-agents-tools`.
+**Prerequisites:** Python 3.10+, AWS credentials (for Bedrock) OR API keys for other model providers.
 
 **Note:** `strands-agents-tools` is a separate package that provides pre-built community tools like `calculator`.
 

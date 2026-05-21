@@ -1,0 +1,4 @@
+strands-agents
+anthropic
+openai
+ollama

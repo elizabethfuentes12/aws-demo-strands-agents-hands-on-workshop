@@ -1,0 +1,4 @@
+strands-agents
+strands-tools
+fastapi
+uvicorn

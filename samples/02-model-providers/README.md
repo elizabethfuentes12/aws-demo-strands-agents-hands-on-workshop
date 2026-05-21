@@ -28,7 +28,7 @@ Swap between Amazon Bedrock, Anthropic, OpenAI, and Ollama without changing agen
 
 ```bash
 # Install dependencies
-pip install strands-agents
+pip install -r requirements.txt
 
 # Set up credentials (choose one or more):
 export AWS_ACCESS_KEY_ID=your_key

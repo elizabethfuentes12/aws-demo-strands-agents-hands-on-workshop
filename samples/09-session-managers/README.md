@@ -32,6 +32,9 @@ Persist conversation history and agent state across application restarts - save 
 ## Quick Start
 
 ```bash
+# Install dependencies
+pip install -r requirements.txt
+
 # Run once, have a conversation, then exit
 python3 file_session_simple.py
 

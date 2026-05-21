@@ -33,6 +33,9 @@ Managing long-running conversations and context limits with sliding windows and 
 ## Quick Start
 
 ```bash
+# Install dependencies
+pip install -r requirements.txt
+
 # Run sliding window demo
 python3 sliding_window_simple.py
 
