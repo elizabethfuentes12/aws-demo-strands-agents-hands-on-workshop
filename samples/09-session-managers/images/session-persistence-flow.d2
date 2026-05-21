@@ -1,0 +1,45 @@
+direction: right
+
+conversation: Conversation {
+  shape: rectangle
+  style.fill: "#E3F2FD"
+  style.stroke: "#1976D2"
+}
+
+app_restart: Application Restart {
+  shape: rectangle
+  style.fill: "#FCE4EC"
+  style.stroke: "#C62828"
+}
+
+session_manager: Session Manager {
+  shape: hexagon
+  style.fill: "#F3E5F5"
+  style.stroke: "#7B1FA2"
+}
+
+file_storage: File Storage\n(local .json) {
+  shape: cylinder
+  style.fill: "#FFF3E0"
+  style.stroke: "#E65100"
+}
+
+s3_storage: S3 Storage\n(cloud) {
+  shape: cylinder
+  style.fill: "#E8F5E9"
+  style.stroke: "#2E7D32"
+}
+
+restored: Restored Conversation {
+  shape: rectangle
+  style.fill: "#E3F2FD"
+  style.stroke: "#1976D2"
+}
+
+conversation -> session_manager: Save
+session_manager -> file_storage: Local dev
+session_manager -> s3_storage: Production
+app_restart -> session_manager: Load session
+file_storage -> session_manager: Restore
+s3_storage -> session_manager: Restore
+session_manager -> restored: Resume
