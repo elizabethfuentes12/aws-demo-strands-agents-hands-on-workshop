@@ -1,6 +1,6 @@
 # Module 9: Session Managers
 
-Persist conversation history and agent state across application restarts — save to local filesystem or S3 for production.
+Persist conversation history and agent state across application restarts - save to local filesystem or S3 for production.
 
 ![Session persistence flow showing local file storage and S3 cloud storage strategies](images/session-persistence-flow.svg)
 
@@ -8,12 +8,12 @@ Persist conversation history and agent state across application restarts — sav
 
 ## What You'll Learn
 
-- **Session persistence** — Save conversation history and restore it after restarts
-- **File session manager** — Local filesystem storage for development
-- **S3 session manager** — Cloud storage for production deployments
-- **Session IDs** — How session identifiers control which conversation to restore
-- **Automatic saving** — Sessions save after every agent turn
-- **Cross-machine sharing** — Share sessions across multiple servers via S3
+- **Session persistence** - Save conversation history and restore it after restarts
+- **File session manager** - Local filesystem storage for development
+- **S3 session manager** - Cloud storage for production deployments
+- **Session IDs** - How session identifiers control which conversation to restore
+- **Automatic saving** - Sessions save after every agent turn
+- **Cross-machine sharing** - Share sessions across multiple servers via S3
 
 ---
 
@@ -35,7 +35,7 @@ Persist conversation history and agent state across application restarts — sav
 # Run once, have a conversation, then exit
 python3 file_session_simple.py
 
-# Run again — conversation picks up where you left off
+# Run again - conversation picks up where you left off
 python3 file_session_simple.py
 
 # S3 version (requires AWS credentials and S3 bucket)
@@ -99,11 +99,11 @@ print(f"Restored messages: {len(agent.messages)}")  # Shows how many messages lo
 - Automatically creates `storage_dir` if it doesn't exist
 
 **Trade-offs:**
-- ✅ Simple — no external dependencies
-- ✅ Fast — local filesystem access
-- ✅ Debuggable — inspect JSON files directly
-- ❌ Single server only — can't share sessions across machines
-- ❌ Lost on server crash — no redundancy
+- ✅ Simple - no external dependencies
+- ✅ Fast - local filesystem access
+- ✅ Debuggable - inspect JSON files directly
+- ❌ Single server only - can't share sessions across machines
+- ❌ Lost on server crash - no redundancy
 
 **When to use:**
 - Development and testing
@@ -141,7 +141,7 @@ agent = Agent(session_manager=session_manager)
 **What gets saved:**
 - Same as file session manager (full conversation history)
 - Stored as S3 object: `s3://{bucket}/{prefix}{session_id}.json`
-- Uses AWS SDK (`boto3`) — inherits your AWS credentials and IAM permissions
+- Uses AWS SDK (`boto3`) - inherits your AWS credentials and IAM permissions
 
 **IAM permissions required:**
 ```json
@@ -156,11 +156,11 @@ agent = Agent(session_manager=session_manager)
 ```
 
 **Trade-offs:**
-- ✅ Multi-server support — all servers access same S3 bucket
-- ✅ Durable — S3 provides 99.999999999% durability
-- ✅ Scalable — handles millions of sessions
-- ⚠️ Latency — S3 access slower than local filesystem (~50-200ms per save/load)
-- ❌ AWS dependency — requires AWS credentials and S3 bucket
+- ✅ Multi-server support - all servers access same S3 bucket
+- ✅ Durable - S3 provides 99.999999999% durability
+- ✅ Scalable - handles millions of sessions
+- ⚠️ Latency - S3 access slower than local filesystem (~50-200ms per save/load)
+- ❌ AWS dependency - requires AWS credentials and S3 bucket
 
 **When to use:**
 - Production deployments with multiple servers
@@ -226,11 +226,11 @@ Session IDs determine which conversation to restore. Same ID = same conversation
 
 ## Best Practices
 
-1. **Use meaningful session IDs** — `user-12345` is better than `session-1`
-2. **Set session ID early** — before first agent call
-3. **Monitor session storage size** — purge old sessions periodically (file or S3)
-4. **Test restore logic** — verify sessions load correctly after restart
-5. **Handle missing sessions gracefully** — new session ID starts fresh conversation
+1. **Use meaningful session IDs** - `user-12345` is better than `session-1`
+2. **Set session ID early** - before first agent call
+3. **Monitor session storage size** - purge old sessions periodically (file or S3)
+4. **Test restore logic** - verify sessions load correctly after restart
+5. **Handle missing sessions gracefully** - new session ID starts fresh conversation
 
 ---
 
@@ -277,11 +277,11 @@ Continue to [Module 10: Agent Delegation](../10-agent-delegation/README.md) to l
 
 **What happens if the session file is corrupted?**
 
-If a session file becomes corrupted (e.g., partial write during crash), the agent may fail to load it and throw a JSON parse error. Delete the corrupted file (`rm ./sessions/{session_id}.json`) and restart — the agent will start a fresh conversation. For S3, delete the object (`aws s3 rm s3://bucket/prefix/session_id.json`). To prevent corruption, ensure graceful shutdown where possible.
+If a session file becomes corrupted (e.g., partial write during crash), the agent may fail to load it and throw a JSON parse error. Delete the corrupted file (`rm ./sessions/{session_id}.json`) and restart - the agent will start a fresh conversation. For S3, delete the object (`aws s3 rm s3://bucket/prefix/session_id.json`). To prevent corruption, ensure graceful shutdown where possible.
 
 **Can I share sessions between different agents?**
 
-Yes, if they use the same `session_id` and session manager type (file or S3). However, sessions store conversation history — if agents have different tools or system prompts, replaying tool calls may fail. Best practice: use separate session IDs per agent unless they're identical configurations.
+Yes, if they use the same `session_id` and session manager type (file or S3). However, sessions store conversation history - if agents have different tools or system prompts, replaying tool calls may fail. Best practice: use separate session IDs per agent unless they're identical configurations.
 
 **How do I migrate sessions from file storage to S3?**
 

@@ -1,6 +1,6 @@
 # Module 8: Conversation Management
 
-Managing long-running conversations and context limits with sliding windows and intelligent summarization — keep agents responsive without hitting token limits.
+Managing long-running conversations and context limits with sliding windows and intelligent summarization - keep agents responsive without hitting token limits.
 
 ![Conversation management strategies: sliding window, summarization, and cost-optimized approaches](images/conversation-mgmt-flow.svg)
 
@@ -8,12 +8,12 @@ Managing long-running conversations and context limits with sliding windows and 
 
 ## What You'll Learn
 
-- **Context window limits** — Why long conversations break and how to detect them
-- **Sliding window** — Drop old messages when context fills up
-- **Summarization** — Compress old messages with LLM summarization
-- **Cost optimization** — Use cheap models (Haiku) for summarization only
-- **Trade-offs** — Speed vs context retention vs cost
-- **Configuration** — `window_size`, `summary_ratio`, `preserve_recent_messages`
+- **Context window limits** - Why long conversations break and how to detect them
+- **Sliding window** - Drop old messages when context fills up
+- **Summarization** - Compress old messages with LLM summarization
+- **Cost optimization** - Use cheap models (Haiku) for summarization only
+- **Trade-offs** - Speed vs context retention vs cost
+- **Configuration** - `window_size`, `summary_ratio`, `preserve_recent_messages`
 
 ---
 
@@ -79,10 +79,10 @@ agent = Agent(
 ```
 
 **Trade-offs:**
-- ✅ Fast — no LLM calls, instant truncation
-- ✅ Free — no summarization cost
-- ❌ Loses old context — agent forgets early conversation
-- ❌ No semantic understanding — drops messages mechanically
+- ✅ Fast - no LLM calls, instant truncation
+- ✅ Free - no summarization cost
+- ❌ Loses old context - agent forgets early conversation
+- ❌ No semantic understanding - drops messages mechanically
 
 **When to use:**
 - Short-lived conversations (< 50 turns)
@@ -115,14 +115,14 @@ agent = Agent(
 ```
 
 **Trade-offs:**
-- ✅ Retains semantic information — key facts preserved
-- ✅ Agent remembers old context — better continuity
-- ❌ Slower — LLM call needed for summarization
-- ❌ Costs tokens — summarization uses your main model
+- ✅ Retains semantic information - key facts preserved
+- ✅ Agent remembers old context - better continuity
+- ❌ Slower - LLM call needed for summarization
+- ❌ Costs tokens - summarization uses your main model
 
 **When to use:**
 - Long conversations (100+ turns)
-- Context matters — customer support, tutoring, project planning
+- Context matters - customer support, tutoring, project planning
 - Budget allows summarization cost
 
 ---
@@ -161,10 +161,10 @@ agent = Agent(
 ```
 
 **Trade-offs:**
-- ✅ Cost-effective — summarization is cheap
-- ✅ Still retains context — better than sliding window
-- ⚠️ Slightly lower quality summaries — Haiku less capable than Sonnet
-- ❌ More complex setup — two models to configure
+- ✅ Cost-effective - summarization is cheap
+- ✅ Still retains context - better than sliding window
+- ⚠️ Slightly lower quality summaries - Haiku less capable than Sonnet
+- ❌ More complex setup - two models to configure
 
 **When to use:**
 - High-volume applications (many users, many conversations)
@@ -227,11 +227,11 @@ agent = Agent(
 
 ## Best Practices
 
-1. **Start with sliding window** — simplest, fastest, works for most use cases
-2. **Monitor conversation length** — log `len(agent.messages)` to track context usage
-3. **Test summarization quality** — verify important facts survive summarization
-4. **Set preserve_recent_messages carefully** — too low loses context, too high defeats summarization
-5. **Use cheap summarization for production** — Haiku is 95% as good at 1/10 the cost
+1. **Start with sliding window** - simplest, fastest, works for most use cases
+2. **Monitor conversation length** - log `len(agent.messages)` to track context usage
+3. **Test summarization quality** - verify important facts survive summarization
+4. **Set preserve_recent_messages carefully** - too low loses context, too high defeats summarization
+5. **Use cheap summarization for production** - Haiku is 95% as good at 1/10 the cost
 
 ---
 
@@ -264,7 +264,7 @@ Yes. `SummarizingConversationManager` works with any model provider (Bedrock, An
 
 **How much does summarization cost compared to sliding window?**
 
-Sliding window is free (no LLM calls). Standard summarization costs depend on your main model — if using Sonnet, each summary call costs the same as any other Sonnet invocation. Cheap summarization with Haiku reduces cost by ~90% compared to Sonnet summarization. For a 100-turn conversation with `summary_ratio=0.3`, expect ~1-3 summary calls. Monitor costs in production and adjust `summary_ratio` or switch to cheaper model if needed.
+Sliding window is free (no LLM calls). Standard summarization costs depend on your main model - if using Sonnet, each summary call costs the same as any other Sonnet invocation. Cheap summarization with Haiku reduces cost by ~90% compared to Sonnet summarization. For a 100-turn conversation with `summary_ratio=0.3`, expect ~1-3 summary calls. Monitor costs in production and adjust `summary_ratio` or switch to cheaper model if needed.
 
 **Can I combine sliding window and summarization?**
 

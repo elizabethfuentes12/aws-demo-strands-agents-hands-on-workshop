@@ -1,6 +1,6 @@
 # Module 7: Steering Handlers
 
-Dynamically modifying agent behavior mid-execution with context-aware steering logic — programmable guardrails for AI agents.
+Dynamically modifying agent behavior mid-execution with context-aware steering logic - programmable guardrails for AI agents.
 
 ![Steering handler execution flow: decision points, guidance injection, and re-processing loops](images/steering-flow.svg)
 
@@ -8,13 +8,13 @@ Dynamically modifying agent behavior mid-execution with context-aware steering l
 
 ## What You'll Learn
 
-- **Steering handlers** — Intercept and modify agent behavior at decision points
-- **Deterministic steering** — Fast, rule-based guardrails without LLM calls
-- **LLM-based steering** — Flexible, context-aware guardrails with AI evaluation
-- **Before tool steering** — Validate tool calls before execution
-- **After model steering** — Validate agent responses before returning to user
-- **Context providers** — Access conversation history and tool call ledgers in handlers
-- **Composition** — Stack multiple handlers on a single agent
+- **Steering handlers** - Intercept and modify agent behavior at decision points
+- **Deterministic steering** - Fast, rule-based guardrails without LLM calls
+- **LLM-based steering** - Flexible, context-aware guardrails with AI evaluation
+- **Before tool steering** - Validate tool calls before execution
+- **After model steering** - Validate agent responses before returning to user
+- **Context providers** - Access conversation history and tool call ledgers in handlers
+- **Composition** - Stack multiple handlers on a single agent
 
 ---
 
@@ -63,7 +63,7 @@ Steering handlers intercept the agent loop at key decision points to inject guid
 
 ## Deterministic Steering Handler
 
-Deterministic handlers use rule-based logic — no LLM calls, just code. Fast and predictable.
+Deterministic handlers use rule-based logic - no LLM calls, just code. Fast and predictable.
 
 **Example: Refund workflow enforcement**
 
@@ -127,7 +127,7 @@ Ensure the agent follows these communication guidelines:
 - Don't blame the customer, other departments, or third parties
 - Acknowledge the customer's frustration before jumping to solutions
 - Don't offer discounts, credits, or compensation beyond what's in the workflow instructions
-- Keep responses concise and actionable — no walls of text
+- Keep responses concise and actionable - no walls of text
 - Never share internal system details, error codes, or technical jargon with the customer
 
 If the agent violates any of these, provide specific guidance on what to fix."""
@@ -194,7 +194,7 @@ class RefundWorkflowHandler(SteeringHandler):
 
 ## Composing Handlers
 
-Multiple handlers compose together — each runs in sequence:
+Multiple handlers compose together - each runs in sequence:
 
 ```python
 agent = Agent(
@@ -222,11 +222,11 @@ If any handler returns `Guide`, execution stops and guidance is injected. If all
 
 ### When to Use Steering
 
-- **Workflow enforcement** — Multi-step processes with strict ordering
-- **Guardrails** — Prevent prohibited content, tone violations, or dangerous operations
-- **Data validation** — Ensure tool parameters match expected formats or ranges
-- **Approval workflows** — Require human approval for specific actions
-- **Rate limiting** — Enforce maximum tool call limits (can also use hooks for this)
+- **Workflow enforcement** - Multi-step processes with strict ordering
+- **Guardrails** - Prevent prohibited content, tone violations, or dangerous operations
+- **Data validation** - Ensure tool parameters match expected formats or ranges
+- **Approval workflows** - Require human approval for specific actions
+- **Rate limiting** - Enforce maximum tool call limits (can also use hooks for this)
 
 ### Steering vs Hooks
 
@@ -234,7 +234,7 @@ If any handler returns `Guide`, execution stops and guidance is injected. If all
 |---------|----------|-------|
 | **Purpose** | Guide agent behavior with feedback loops | Observe, log, approve, or cancel tool calls |
 | **Feedback** | Injects guidance into agent context | Returns error message or cancels execution |
-| **LLM aware** | Yes — guidance becomes part of LLM context | No — agent sees cancellation as error |
+| **LLM aware** | Yes - guidance becomes part of LLM context | No - agent sees cancellation as error |
 | **Best for** | Correcting agent behavior, enforcing workflows | Logging, approval workflows, rate limiting |
 
 ---
@@ -245,7 +245,7 @@ If any handler returns `Guide`, execution stops and guidance is injected. If all
 |-------|----------|
 | Handler doesn't run | Check that handler is added to `Agent(plugins=[...])` |
 | Handler runs but doesn't block | Ensure `return Guide(reason="...")` not `return Proceed()` |
-| Infinite guidance loop | Check that guidance message is actionable — agent needs clear instructions to fix the issue |
+| Infinite guidance loop | Check that guidance message is actionable - agent needs clear instructions to fix the issue |
 | Handler runs on every tool call | Add `if tool_use.get("name") != "target_tool": return Proceed()` to filter |
 | LLM-based handler too slow | Consider deterministic handler if logic is rule-based |
 
@@ -266,7 +266,7 @@ Continue to [Module 8: Conversation Management](../08-conversation-mgmt/README.m
 
 **What's the difference between steering handlers and hooks?**
 
-Steering handlers inject guidance back into the agent's context when validation fails, allowing the agent to self-correct. Hooks simply cancel execution with an error message — the agent sees it as a failure, not actionable feedback. Use steering for corrective workflows; use hooks for binary approve/deny decisions.
+Steering handlers inject guidance back into the agent's context when validation fails, allowing the agent to self-correct. Hooks simply cancel execution with an error message - the agent sees it as a failure, not actionable feedback. Use steering for corrective workflows; use hooks for binary approve/deny decisions.
 
 **When should I use deterministic steering instead of LLM-based?**
 
