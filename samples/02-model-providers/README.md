@@ -242,7 +242,7 @@ Continue to [Module 3: MCP Tools](../03-mcp-tools/README.md) to learn how to con
 
 - [Strands Model Providers Docs](https://strandsagents.com/docs/models?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
 - [Amazon Bedrock Pricing](https://aws.amazon.com/bedrock/pricing/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
-- [Anthropic Pricing](https://www.anthropic.com/pricing)
+- [Anthropic Pricing](https://www.anthropic.com/pricing?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
 - [OpenAI Pricing](https://openai.com/pricing)
 - [Ollama Models](https://ollama.ai/library)
 

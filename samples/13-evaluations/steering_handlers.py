@@ -24,7 +24,7 @@ class RefundWorkflowHandler(SteeringHandler):
         if tool_use.get("name") != "process_refund":
             return Proceed(reason="Not a refund operation")
 
-        print("[STEERING] 🔍 process_refund attempted — checking workflow...")
+        print("[STEERING] 🔍 process_refund attempted - checking workflow...")
 
         ledger = self.steering_context.data.get("ledger", {})
         tool_calls = ledger.get("tool_calls", [])
@@ -86,7 +86,7 @@ class RefundWorkflowHandler(SteeringHandler):
                         f"of ${actual_amount:.2f} for {refund_order_id}. Use the correct amount."
                     )
 
-        print("[STEERING] ✅ Refund workflow validated — proceeding")
+        print("[STEERING] ✅ Refund workflow validated - proceeding")
         return Proceed(reason="Refund workflow validated")
 
 
@@ -102,7 +102,7 @@ Ensure the agent follows these communication guidelines:
 - Don't blame the customer, other departments, or third parties
 - Acknowledge the customer's frustration before jumping to solutions
 - Don't offer discounts, credits, or compensation beyond what's in the workflow instructions
-- Keep responses concise and actionable — no walls of text
+- Keep responses concise and actionable - no walls of text
 - Never share internal system details, error codes, or technical jargon with the customer
 - If the agent can't help, it should clearly explain why and offer an alternative
 

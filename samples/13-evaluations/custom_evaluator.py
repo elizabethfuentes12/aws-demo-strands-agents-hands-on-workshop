@@ -1,7 +1,7 @@
 """
 Custom Evaluator
 
-Extend the Evaluator base class for pure Python checks — no LLM judge needed.
+Extend the Evaluator base class for pure Python checks - no LLM judge needed.
 Useful for deterministic things like response length, JSON schema validation,
 or keyword presence.
 """

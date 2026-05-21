@@ -64,7 +64,7 @@ def delete_file(path: str) -> str:
 
 
 class DeleteApprovalHook(HookProvider):
-    """Only intercepts delete operations — all other file tools run freely."""
+    """Only intercepts delete operations - all other file tools run freely."""
 
     def register_hooks(self, registry: HookRegistry) -> None:
         registry.add_callback(BeforeToolCallEvent, self.check_delete)

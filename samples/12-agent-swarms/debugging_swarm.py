@@ -39,7 +39,7 @@ def check_metrics_dashboard(service_name: str, metric_type: str = "all") -> str:
         metric_type: Type of metrics - "latency", "errors", "throughput", or "all"
     """
     return f"""[Metrics Dashboard for {service_name}]
-- Error rate: 23% (baseline: 0.1%) — spike started at 14:31 UTC
+- Error rate: 23% (baseline: 0.1%) - spike started at 14:31 UTC
 - P99 latency: 12,400ms (baseline: 180ms)
 - Database connection pool: 0 available / 50 max (exhausted)
 - CPU: 34% (normal)

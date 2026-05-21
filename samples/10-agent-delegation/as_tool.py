@@ -8,9 +8,9 @@ The alternative: specialize. Build focused agents that each do one thing well,
 then compose them. That's multi-agent.
 
 There are three patterns for this:
-  1. Agents as Tools — one orchestrator calls specialists like functions (this video)
-  2. Graph — explicit workflow with guaranteed execution order (next video)
-  3. Swarm — agents hand off to each other dynamically (after that)
+  1. Agents as Tools - one orchestrator calls specialists like functions (this video)
+  2. Graph - explicit workflow with guaranteed execution order (next video)
+  3. Swarm - agents hand off to each other dynamically (after that)
 
 Each solves different problems. We start here because agents as tools is the
 simplest, and for a lot of use cases it's the only one you need.
@@ -46,13 +46,13 @@ writer("Write a summary of the latest Strands Agents SDK features.")
 
 
 # =============================================================================
-# Method 2: @tool decorator — full control
+# Method 2: @tool decorator - full control
 # =============================================================================
 # Pre-processing, post-processing, error handling, multiple input parameters.
-# The agent is created inside the function so it starts fresh every call —
+# The agent is created inside the function so it starts fresh every call -
 # clean context each time. That's a design choice.
 
-# Different models for different roles — powerful model for orchestration,
+# Different models for different roles - powerful model for orchestration,
 # cheaper/faster model for specialist tasks.
 orchestrator_model = BedrockModel(model_id="us.anthropic.claude-sonnet-4-20250514-v1:0")
 specialist_model = BedrockModel(model_id="us.anthropic.claude-haiku-4-20250514-v1:0")
@@ -63,7 +63,7 @@ def research_assistant(query: str, depth: str = "normal") -> str:
 
     Args:
         query: The research question
-        depth: How thorough — "quick", "normal", or "deep"
+        depth: How thorough - "quick", "normal", or "deep"
     """
     try:
         research_agent = Agent(

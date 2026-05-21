@@ -266,7 +266,7 @@ Continue to [Module 7: Steering Handlers](../07-steering-handlers/README.md) to 
 ## Resources
 
 - [Strands Plugins Documentation](https://strandsagents.com/latest/plugins/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
-- [Agent Skills Specification](https://agentskills.io)
+- [Agent Skills Specification](https://agentskills.io?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
 - [Skills Pattern Guide](https://strandsagents.com/latest/skills/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
 
 ## FAQ
@@ -289,7 +289,7 @@ When you add `AgentSkills(skills=["./skills"])` to your agent's plugins, the plu
 
 **Can I use skills with other frameworks besides Strands?**
 
-The Skills pattern is defined by the [Agent Skills Specification](https://agentskills.io) and is framework-agnostic. Strands provides the `AgentSkills` plugin for convenience, but you can implement the same pattern in LangGraph, AutoGen, or custom agent frameworks by loading markdown files and injecting them into context when needed.
+The Skills pattern is defined by the [Agent Skills Specification](https://agentskills.io?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) and is framework-agnostic. Strands provides the `AgentSkills` plugin for convenience, but you can implement the same pattern in LangGraph, AutoGen, or custom agent frameworks by loading markdown files and injecting them into context when needed.
 
 ---
 

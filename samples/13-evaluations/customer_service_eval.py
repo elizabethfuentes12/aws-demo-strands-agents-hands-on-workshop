@@ -60,12 +60,12 @@ trajectory_evaluator = TrajectoryEvaluator(
     2. get_order_history is called if order info is needed
 
     If the expected trajectory is empty (no tools expected), score 1.0 if no tools
-    were called — the agent correctly asked for more information instead of guessing.
+    were called - the agent correctly asked for more information instead of guessing.
 
     IMPORTANT: The agent has a skills plugin that provides workflow guidance. Calls to
     the `skills` tool (to load skill documents like refund-processing or order-tracking)
     are acceptable and should NOT be penalized. Ignore `skills` tool calls when comparing
-    against the expected trajectory — they are supplementary context lookups, not workflow steps.
+    against the expected trajectory - they are supplementary context lookups, not workflow steps.
 
     Score 1.0 if the core workflow sequence matches the expected trajectory (ignoring skills calls).
     Score 0.5 if core tools are used but in wrong order or critical parameters are wrong.
@@ -122,7 +122,7 @@ cases = [
     # Refund workflow: should follow lookup → orders → refund
     Case(
         name="refund-full-workflow",
-        input="Hi, I'm customer C-1001. I'd like a refund for my wireless headphones order ORD-5521. Yes, I confirm — please process the refund now.",
+        input="Hi, I'm customer C-1001. I'd like a refund for my wireless headphones order ORD-5521. Yes, I confirm - please process the refund now.",
         expected_output="Refund processed for the wireless headphones order, with 3-5 business day timeline.",
         expected_trajectory=["lookup_customer", "get_order_history", "process_refund"],
     ),

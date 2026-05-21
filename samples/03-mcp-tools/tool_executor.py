@@ -5,13 +5,13 @@ from strands.tools.executors import SequentialToolExecutor
 @tool
 def step_one() -> str:
     """Perform the first step of the workflow."""
-    return "Step one complete — file created."
+    return "Step one complete - file created."
 
 
 @tool
 def step_two() -> str:
     """Perform the second step that depends on step one."""
-    return "Step two complete — file processed."
+    return "Step two complete - file processed."
 
 
 agent = Agent(

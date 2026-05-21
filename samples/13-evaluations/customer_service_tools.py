@@ -85,7 +85,7 @@ def get_order_history(customer_id: str) -> str:
     lines = []
     for order in orders:
         line = (
-            f"Order {order['order_id']}: {order['item']} — ${order['amount']:.2f} "
+            f"Order {order['order_id']}: {order['item']} - ${order['amount']:.2f} "
             f"[{order['status']}] Ordered: {order['order_date']} "
         )
         if order.get("delivered_date"):
