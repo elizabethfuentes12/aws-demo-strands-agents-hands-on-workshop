@@ -177,6 +177,30 @@ Continue to [Module 2: Model Providers](../02-model-providers/README.md) to lear
 
 ---
 
+## FAQ
+
+**What is the agent loop?**
+
+The agent loop is the core execution pattern where an agent receives user input, calls the LLM to decide actions, optionally executes tools, and generates a response. This cycle repeats until the agent has enough information to answer.
+
+**Do I need to install separate tools?**
+
+The basic agent loop only requires `strands-agents`. Tools like `http_request` and `current_time` come from the separate `strands-agents-tools` package (`pip install strands-agents-tools`).
+
+**How many times does the agent loop iterate?**
+
+It depends on task complexity. A simple question might loop once. A task requiring multiple tool calls might loop 3-5 times. You can inspect `result.metrics` to see cycle count.
+
+**Can I use Strands with models other than Bedrock?**
+
+Yes. Strands is model-agnostic. Swap `BedrockModel` for `OpenAIModel`, `AnthropicModel`, or `OllamaModel`. Module 2 covers all providers.
+
+**What's the difference between tools and skills?**
+
+Tools are functions the agent can call (like `calculator` or `http_request`). Skills (Module 6) are instruction sets loaded on demand to guide multi-step workflows.
+
+---
+
 ## Resources
 
 - [Strands Agents Documentation](https://strandsagents.com/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)

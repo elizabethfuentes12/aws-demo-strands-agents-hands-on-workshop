@@ -267,3 +267,25 @@ Continue to [Module 6: Plugins & Skills](../06-plugins-skills/README.md) to lear
 - [Strands Hooks Documentation](https://strandsagents.com/latest/hooks/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
 - [Hook Events Reference](https://strandsagents.com/latest/hooks/events/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
 - [Interrupt Pattern Guide](https://strandsagents.com/latest/hooks/interrupts/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
+
+## FAQ
+
+**What's the difference between hooks and interrupts?**
+
+Hooks are callback functions that run at specific points in the agent loop (before tool call, after tool call, etc.). Interrupts are a pattern you can use *within* a BeforeToolCallEvent hook to pause execution and wait for user input. Hooks are the mechanism; interrupts are one way to use that mechanism.
+
+**When should I use hooks instead of custom tools?**
+
+Use hooks when you need to intercept or control existing tools (approval workflows, rate limiting, logging). Use custom tools when you need to add new functionality. Hooks modify *how* tools run; tools define *what* the agent can do.
+
+**Do hooks affect agent performance?**
+
+Minimal impact. Hooks run synchronously during tool execution, so a slow hook will slow down the agent. Keep hook logic fast — if you need expensive operations (database writes, API calls), consider running them asynchronously or after the agent finishes.
+
+**Can I add multiple hooks to the same agent?**
+
+Yes. Hooks are processed in the order you add them to the `Agent(hooks=[...])` list. If multiple hooks register callbacks for the same event, they all run in sequence. If any hook cancels a tool, subsequent hooks still run, but the tool won't execute.
+
+**How do I handle errors in hooks?**
+
+Hook errors are caught by the agent loop and logged, but they don't stop execution. If a hook crashes, the agent continues as if the hook didn't run. To debug, add explicit error logging inside your hook callbacks, or wrap your logic in try/except blocks.

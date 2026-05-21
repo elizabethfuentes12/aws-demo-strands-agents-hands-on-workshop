@@ -236,3 +236,25 @@ Continue to [Module 5: Lifecycle Hooks](../05-lifecycle-hooks/README.md) to lear
 - [Strands Callbacks Documentation](https://strandsagents.com/latest/callbacks/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
 - [FastAPI Streaming Responses](https://fastapi.tiangolo.com/advanced/custom-response/#streamingresponse)
 - [Async Patterns with Strands](https://strandsagents.com/latest/async/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
+
+## FAQ
+
+**Why does streaming stop mid-response?**
+
+Check network timeout settings. Default is 30 seconds. For long-running operations, increase timeout or use async patterns.
+
+**How do I send streaming responses to a web frontend?**
+
+Use the FastAPI pattern from `fastapi_streaming.py`. It returns a `StreamingResponse` that browsers can consume via Server-Sent Events or fetch streams.
+
+**Can I stream to multiple destinations?**
+
+Yes. Your custom callback handler can write to multiple outputs (terminal, file, websocket). Just implement the logic in your callback function.
+
+**What's the performance overhead of streaming?**
+
+Minimal. Streaming sends text as it's generated, so total time is similar to non-streaming. User perception improves because they see output immediately.
+
+**Do I need FastAPI for production streaming?**
+
+No. Any async-capable web framework works (FastAPI, Starlette, aiohttp). The pattern is: async generator → streaming response.

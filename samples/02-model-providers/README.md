@@ -245,3 +245,25 @@ Continue to [Module 3: MCP Tools](../03-mcp-tools/README.md) to learn how to con
 - [Anthropic Pricing](https://www.anthropic.com/pricing)
 - [OpenAI Pricing](https://openai.com/pricing)
 - [Ollama Models](https://ollama.ai/library)
+
+## FAQ
+
+**Why use Bedrock instead of calling Anthropic directly?**
+
+Bedrock provides AWS integration (IAM, CloudWatch, guardrails) and access to multiple model families (Claude, Llama, Titan) through one API. Anthropic Direct gives you the latest Claude models immediately without waiting for Bedrock updates.
+
+**Can I switch providers mid-project?**
+
+Yes. Strands is model-agnostic. Just swap the model class (`BedrockModel` → `OpenAIModel`) and update credentials. Your agent code stays identical.
+
+**Does Ollama work offline?**
+
+Yes. Ollama runs models locally without internet. Perfect for development, testing, or air-gapped environments.
+
+**Which provider has the lowest latency?**
+
+Anthropic Direct typically has lowest latency (direct connection, latest infrastructure). Bedrock adds ~50-100ms overhead but provides AWS integration. Ollama is fastest for small models but slower for large ones.
+
+**How do I choose between providers?**
+
+Use Bedrock for AWS integration and compliance. Use Anthropic Direct for latest models and lowest latency. Use OpenAI if you need GPT-4. Use Ollama for local development or cost control.

@@ -272,3 +272,25 @@ Continue to [Module 4: Callbacks & Streaming](../04-callbacks-streaming/README.m
 - [AWS Knowledge MCP Server](https://knowledge-mcp.global.api.aws)
 - [AWS Pricing MCP Server](https://github.com/awslabs/aws-pricing-mcp-server)
 - [Strands Community Tools](https://github.com/strands-agents/tools-python)
+
+## FAQ
+
+**What is MCP and why should I use it?**
+
+MCP (Model Context Protocol) standardizes how agents connect to external tools. Instead of writing custom integrations for each API, you connect to MCP servers that expose tools in a standard format. This makes tools reusable across agents and frameworks.
+
+**What's the difference between HTTP and stdio MCP servers?**
+
+HTTP MCP servers are hosted remotely and you connect over the network (like AWS Knowledge server). Stdio servers run locally as subprocesses (like AWS Pricing server spawned with `uvx`). Use HTTP for centralized services, stdio for local or private tools.
+
+**Why do I get 424 timeout errors?**
+
+MCP tools have a 7-second timeout by default. If your tool takes longer, use async patterns or the `handleId` pattern (covered in advanced modules) to return immediately and process in the background.
+
+**Are community tools part of Strands?**
+
+No. `strands-agents-tools` is a **separate package** you must install (`pip install strands-agents-tools`). It's not included in the base `strands-agents` framework.
+
+**Can I create my own MCP server?**
+
+Yes. MCP servers can be built in any language that supports HTTP or stdio. See the MCP specification for implementation details.

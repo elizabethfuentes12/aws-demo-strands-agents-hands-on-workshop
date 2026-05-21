@@ -265,3 +265,25 @@ Continue to [Module 7: Steering Handlers](../07-steering-handlers/README.md) to 
 - [Strands Plugins Documentation](https://strandsagents.com/latest/plugins/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
 - [Agent Skills Specification](https://agentskills.io)
 - [Skills Pattern Guide](https://strandsagents.com/latest/skills/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
+
+## FAQ
+
+**What's the difference between plugins and skills?**
+
+Plugins are Python classes that bundle tools, hooks, and initialization logic together. Skills are markdown files containing step-by-step instructions that the agent loads on demand. Plugins extend what the agent *can* do (new tools/hooks); skills extend what the agent *knows how* to do (workflows and procedures).
+
+**When should I use skills instead of putting instructions in the system prompt?**
+
+Use skills when you have multiple distinct workflows (refunds, order tracking, troubleshooting) that don't all need to be loaded at once. This reduces prompt bloat and keeps context focused. Use the system prompt for core agent identity, tone, and high-level goals that apply to every conversation.
+
+**What's the format of a skill file?**
+
+Skills are markdown files with YAML frontmatter. The frontmatter contains `name` and `description` fields. The body contains step-by-step instructions in markdown format. Skills can include numbered lists, code examples, notes, and warnings. See `skills/refund-processing/skill.md` for a complete example.
+
+**How does the agent discover available skills?**
+
+When you add `AgentSkills(skills=["./skills"])` to your agent's plugins, the plugin scans the `./skills` directory for subdirectories containing `skill.md` files. Each skill becomes available as a tool the agent can activate. The skill's `description` field from the frontmatter is used as the tool docstring, so the LLM can decide when to activate it.
+
+**Can I use skills with other frameworks besides Strands?**
+
+The Skills pattern is defined by the [Agent Skills Specification](https://agentskills.io) and is framework-agnostic. Strands provides the `AgentSkills` plugin for convenience, but you can implement the same pattern in LangGraph, AutoGen, or custom agent frameworks by loading markdown files and injecting them into context when needed.
