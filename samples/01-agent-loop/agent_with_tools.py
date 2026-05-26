@@ -27,7 +27,7 @@ SYSTEM_PROMPT = """You are a personal assistant. Be professional, warm, and help
 
 agent = Agent(tools=[http_request, current_time, letter_counter], system_prompt=SYSTEM_PROMPT)
 
-message = """How many stars does the strands-agents repo have on GitHub, what time is it, and how many R's are in strawberry?"""
+message = """How many stars does the sdk-python repo have on GitHub, what time is it, and how many R's are in strawberry?"""
 result = agent(message)
 
 
