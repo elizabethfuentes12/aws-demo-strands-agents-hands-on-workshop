@@ -1,0 +1,4 @@
+boto3>=1.28.0
+bedrock-agentcore-starter-toolkit>=0.2.5
+ipywidgets>=8.0.0
+notebook>=7.0.0

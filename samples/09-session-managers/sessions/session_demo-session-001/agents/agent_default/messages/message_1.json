@@ -1,0 +1,25 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": [
+      {
+        "text": "Got it! I'll keep in mind that you prefer using **AWS CDK with Python** for your infrastructure as code. \n\nSome things I can help you with:\n- Writing CDK stacks and constructs in Python\n- Setting up CDK project structure\n- Defining AWS resources (Lambda, S3, DynamoDB, API Gateway, etc.)\n- CDK best practices and patterns\n- Troubleshooting CDK deployments\n\nJust let me know what you're working on! 🐍"
+      }
+    ],
+    "metadata": {
+      "usage": {
+        "inputTokens": 33,
+        "outputTokens": 113,
+        "totalTokens": 146
+      },
+      "metrics": {
+        "latencyMs": 2571,
+        "timeToFirstByteMs": 1032
+      }
+    }
+  },
+  "message_id": 1,
+  "redact_message": null,
+  "created_at": "2026-05-27T22:14:37.392919+00:00",
+  "updated_at": "2026-05-27T22:14:37.392938+00:00"
+}

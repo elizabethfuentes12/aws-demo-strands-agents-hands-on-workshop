@@ -1,0 +1,25 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": [
+      {
+        "text": "You've already told me that! 😄 I have it noted that you prefer **AWS CDK with Python** for your infrastructure as code.\n\nTo summarize what I know about you:\n- **Name:** Alice\n- **Role:** Senior Software Engineer\n- **Focus:** AWS Infrastructure\n- **IaC Preference:** AWS CDK with Python\n\nIs there something specific you'd like to work on today?"
+      }
+    ],
+    "metadata": {
+      "usage": {
+        "inputTokens": 291,
+        "outputTokens": 92,
+        "totalTokens": 383
+      },
+      "metrics": {
+        "latencyMs": 3628,
+        "timeToFirstByteMs": 1754
+      }
+    }
+  },
+  "message_id": 5,
+  "redact_message": null,
+  "created_at": "2026-05-27T22:19:02.777206+00:00",
+  "updated_at": "2026-05-27T22:19:02.777216+00:00"
+}
