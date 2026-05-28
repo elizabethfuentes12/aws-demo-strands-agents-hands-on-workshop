@@ -1,12 +1,14 @@
 # Module 14: AgentCore Basic Deployment
 
-## Overview
+Deploy Strands agents to production using Amazon Bedrock AgentCore. This module takes the AWS Solutions Architect agent from Module 3 and deploys it to a serverless, auto-scaling runtime.
 
-Learn how to deploy Strands agents to production using AWS Bedrock AgentCore. This module takes the AWS Solutions Architect agent from Module 3 and deploys it to a serverless, auto-scaling runtime.
+![AgentCore Basic Architecture showing agent runtime with MCP servers and container deployment](images/agentcore-basic-architecture.png)
+
+---
 
 ## What is AgentCore?
 
-**AWS Bedrock AgentCore** is a fully managed platform for deploying AI agents to production with:
+**Amazon Bedrock AgentCore** is a fully managed platform for deploying AI agents to production with:
 
 - **Zero infrastructure management** — No EC2, Lambda, or container orchestration
 - **Auto-scaling** — Handles traffic spikes automatically
@@ -198,7 +200,7 @@ In **Module 15**, you'll add **AgentCore Memory** to remember user preferences a
 
 ## Additional Resources
 
-- [AWS Bedrock AgentCore Documentation](https://docs.aws.amazon.com/bedrock-agentcore/)
+- [Amazon Bedrock AgentCore Documentation](https://docs.aws.amazon.com/bedrock-agentcore/)
 - [Strands Agents Deployment Guide](https://strandsagents.com/docs/user-guide/deploy/)
 - [AgentCore Starter Toolkit](https://pypi.org/project/bedrock-agentcore-starter-toolkit/)
 - [OpenTelemetry Integration](https://opentelemetry.io/)

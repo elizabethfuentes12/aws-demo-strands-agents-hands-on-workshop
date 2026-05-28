@@ -1,8 +1,10 @@
 # Module 15: AgentCore with Long-term Memory
 
-## Overview
+Add persistent memory to production agents using Amazon Bedrock Memory. This module extends Module 14 by enabling the agent to remember user preferences, facts, and conversation context across sessions.
 
-Learn how to add long-term memory to AgentCore agents using AWS Bedrock Memory. This module extends Module 14 by enabling the agent to remember user preferences, facts, and conversation context across sessions.
+![AgentCore Memory Architecture showing agent runtime with short-term and long-term memory integration](images/agentcore-memory-architecture.png)
+
+---
 
 ## What is AgentCore Memory?
 

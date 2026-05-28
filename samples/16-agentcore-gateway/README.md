@@ -2,6 +2,10 @@
 
 Deploy an AWS Solutions Architect agent with **AgentCore Gateway** that uses **semantic routing** to automatically match user queries to the right Lambda tool - without requiring explicit tool names.
 
+![AgentCore Gateway Architecture showing semantic routing between agent, gateway, and Lambda tools](images/agentcore-gateway-architecture.png)
+
+---
+
 ## Overview
 
 This module demonstrates AgentCore Gateway's semantic search capability. The Gateway analyzes tool descriptions and user queries to intelligently route requests to the appropriate Lambda function based on intent.
