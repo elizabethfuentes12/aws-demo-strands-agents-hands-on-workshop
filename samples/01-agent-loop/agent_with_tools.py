@@ -1,42 +1,54 @@
 import json
 from strands import Agent, tool
-from strands_tools import http_request, current_time
+from strands_tools import file_read, editor, shell
 
 
 @tool
-def letter_counter(word: str, letter: str) -> int:
-    """Count occurrences of a specific letter in a word.
+def check_health_route(project_dir: str) -> str:
+    """Check whether a FastAPI project already contains a /health route.
 
     Args:
-        word: The input word to search in
-        letter: The specific letter to count
-
-    Returns:
-        The number of occurrences of the letter in the word
+        project_dir: Path to the project directory to inspect.
     """
-    if not isinstance(word, str) or not isinstance(letter, str):
-        return 0
+    import os
 
-    if len(letter) != 1:
-        raise ValueError("The 'letter' parameter must be a single character")
+    app_file = os.path.join(project_dir, "main.py")
+    if not os.path.exists(app_file):
+        return f"No main.py found in {project_dir}"
 
-    return word.lower().count(letter.lower())
+    with open(app_file, "r") as f:
+        content = f.read()
 
-
-SYSTEM_PROMPT = """You are a personal assistant. Be professional, warm, and helpful in all interactions."""
-
-agent = Agent(tools=[http_request, current_time, letter_counter], system_prompt=SYSTEM_PROMPT)
-
-message = """How many stars does the sdk-python repo have on GitHub, what time is it, and how many R's are in strawberry?"""
-result = agent(message)
+    if "/health" in content or '"/health"' in content:
+        return "A /health route already exists in main.py"
+    else:
+        return "No /health route found in main.py. One should be added."
 
 
-print("\nFULL CONTEXT:")
+SYSTEM_PROMPT = """You are a coding assistant. Inspect the project before making
+changes. Make the smallest safe change possible."""
+
+agent = Agent(
+    tools=[file_read, editor, shell, check_health_route],
+    system_prompt=SYSTEM_PROMPT,
+)
+
+result = agent("Inspect the FastAPI project in ./sample_project, "
+               "add a /health endpoint if it doesn't already exist, "
+               "and run the tests.")
+
+# ============================================================
+# Uncomment to inspect conversation history
+# ============================================================
+print("\n" + "=" * 60)
+print("CONVERSATION HISTORY:")
+print("=" * 60)
 print(json.dumps(agent.messages, indent=2, default=str))
 
-
-#print(json.dumps(result.metrics.get_summary(), indent=2, default=str))
-
-#print(f"\nTotal cycles: {result.metrics.get_summary()['total_cycles']}")
-#print(f"Total tokens: {result.metrics.accumulated_usage['totalTokens']}")
-#print(f"Duration: {sum(result.metrics.cycle_durations):.2f}s")
+# ============================================================
+# Uncomment to inspect metrics
+# ============================================================
+# print("\n" + "=" * 60)
+# print("METRICS:")
+# print("=" * 60)
+# print(json.dumps(result.metrics.get_summary(), indent=2))
