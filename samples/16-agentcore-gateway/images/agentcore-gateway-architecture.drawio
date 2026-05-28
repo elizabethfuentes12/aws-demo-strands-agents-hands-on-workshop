@@ -1,0 +1,223 @@
+<mxfile host="app.diagrams.net" agent="Claude Code" version="24.0.0">
+  <diagram name="AgentCore Gateway Architecture" id="agentcore-gateway">
+    <mxGraphModel dx="1800" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Description Block -->
+        <mxCell id="desc" value="&lt;h2 style=&quot;margin-top: 0px;&quot;&gt;Module 16: AgentCore Gateway with Semantic Routing Architecture&lt;/h2&gt;&lt;p&gt;This architecture demonstrates semantic routing using AgentCore Gateway. The Gateway uses MCP protocol to provide intelligent tool discovery - the agent describes what it needs semantically, and the Gateway routes the request to the appropriate Lambda tool based on semantic similarity, not explicit tool names.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Gateway&lt;/b&gt;: AgentCore Gateway provides semantic routing to Lambda tools via MCP protocol&lt;/li&gt;&lt;li&gt;&lt;b&gt;Semantic Routing&lt;/b&gt;: Agent queries are matched to tools using vector similarity, not explicit names&lt;/li&gt;&lt;li&gt;&lt;b&gt;Lambda Tools&lt;/b&gt;: Four serverless tools for ARN parsing, subnet CIDR calculation, JSON validation, resource naming&lt;/li&gt;&lt;li&gt;&lt;b&gt;Tool Schemas&lt;/b&gt;: Detailed descriptions enable semantic matching without hardcoded tool invocations&lt;/li&gt;&lt;/ul&gt;" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;spacing=9;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="80" y="30" width="1200" height="180" as="geometry" />
+        </mxCell>
+
+        <!-- Region Container -->
+        <mxCell id="region" value="AWS Region (us-east-1)" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#00A4A6;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="150" y="260" width="1120" height="520" as="geometry" />
+        </mxCell>
+
+        <!-- External: User -->
+        <mxCell id="user" value="User&lt;div&gt;(API Call)&lt;/div&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.user;" vertex="1" parent="1">
+          <mxGeometry x="40" y="440" width="78" height="78" as="geometry" />
+        </mxCell>
+
+        <!-- AgentCore Runtime -->
+        <mxCell id="agentcore" value="Amazon Bedrock&lt;div&gt;AgentCore Runtime&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#01A88D;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.bedrock;" vertex="1" parent="region">
+          <mxGeometry x="60" y="180" width="78" height="78" as="geometry" />
+        </mxCell>
+
+        <!-- AgentCore Gateway -->
+        <mxCell id="gateway" value="AgentCore Gateway&lt;div&gt;(Semantic Routing)&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;" vertex="1" parent="region">
+          <mxGeometry x="340" y="180" width="78" height="78" as="geometry" />
+        </mxCell>
+
+        <!-- Amazon Bedrock (Model) -->
+        <mxCell id="bedrock" value="Amazon Bedrock&lt;div&gt;(Claude Sonnet 4.5)&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#01A88D;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.bedrock;" vertex="1" parent="region">
+          <mxGeometry x="200" y="180" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Lambda Tools Box -->
+        <mxCell id="lambda_box" value="Lambda Tools (Semantic Routing Targets)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#ED7100;strokeWidth=2;dashed=1;fontSize=12;fontStyle=1;fontColor=#ED7100;verticalAlign=top;align=center;spacingTop=5;" vertex="1" parent="region">
+          <mxGeometry x="580" y="60" width="490" height="410" as="geometry" />
+        </mxCell>
+
+        <!-- Lambda: Parse ARN -->
+        <mxCell id="lambda_arn" value="AWS Lambda&lt;div&gt;Parse ARN&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" vertex="1" parent="region">
+          <mxGeometry x="630" y="100" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Lambda: Calculate Subnet CIDR -->
+        <mxCell id="lambda_cidr" value="AWS Lambda&lt;div&gt;Calculate CIDR&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" vertex="1" parent="region">
+          <mxGeometry x="950" y="100" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Lambda: Validate JSON -->
+        <mxCell id="lambda_json" value="AWS Lambda&lt;div&gt;Validate JSON&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" vertex="1" parent="region">
+          <mxGeometry x="630" y="280" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Lambda: Generate Resource Name -->
+        <mxCell id="lambda_name" value="AWS Lambda&lt;div&gt;Generate Name&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" vertex="1" parent="region">
+          <mxGeometry x="950" y="280" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Tool Schema Descriptions -->
+        <mxCell id="schema_arn" value="&lt;i&gt;&quot;Parse AWS ARN strings,&lt;div&gt;extract components...&quot;&lt;/div&gt;&lt;/i&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fontColor=#000000;darkOpacity=0.05;fillColor=#FFF9B2;strokeColor=none;fillStyle=solid;direction=west;gradientDirection=north;gradientColor=#FFF2A1;shadow=1;size=15;pointerEvents=1;fontSize=9;" vertex="1" parent="region">
+          <mxGeometry x="710" y="100" width="110" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="schema_cidr" value="&lt;i&gt;&quot;Calculate subnet CIDR&lt;div&gt;ranges for VPC design...&quot;&lt;/div&gt;&lt;/i&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fontColor=#000000;darkOpacity=0.05;fillColor=#FFF9B2;strokeColor=none;fillStyle=solid;direction=west;gradientDirection=north;gradientColor=#FFF2A1;shadow=1;size=15;pointerEvents=1;fontSize=9;" vertex="1" parent="region">
+          <mxGeometry x="860" y="100" width="110" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="schema_json" value="&lt;i&gt;&quot;Validate JSON syntax&lt;div&gt;for AWS configurations...&quot;&lt;/div&gt;&lt;/i&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fontColor=#000000;darkOpacity=0.05;fillColor=#FFF9B2;strokeColor=none;fillStyle=solid;direction=west;gradientDirection=north;gradientColor=#FFF2A1;shadow=1;size=15;pointerEvents=1;fontSize=9;" vertex="1" parent="region">
+          <mxGeometry x="710" y="280" width="110" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="schema_name" value="&lt;i&gt;&quot;Generate AWS resource&lt;div&gt;names following best...&quot;&lt;/div&gt;&lt;/i&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fontColor=#000000;darkOpacity=0.05;fillColor=#FFF9B2;strokeColor=none;fillStyle=solid;direction=west;gradientDirection=north;gradientColor=#FFF2A1;shadow=1;size=15;pointerEvents=1;fontSize=9;" vertex="1" parent="region">
+          <mxGeometry x="860" y="280" width="110" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- IAM Role -->
+        <mxCell id="iam" value="AWS IAM&lt;div&gt;Execution Role&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.identity_and_access_management;" vertex="1" parent="region">
+          <mxGeometry x="180" y="370" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- CloudWatch Logs -->
+        <mxCell id="cloudwatch" value="Amazon CloudWatch&lt;div&gt;Logs&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch_2;" vertex="1" parent="region">
+          <mxGeometry x="420" y="370" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+
+        <!-- User -> AgentCore -->
+        <mxCell id="e_user_agentcore" value="1. Invoke Agent" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#009900;strokeWidth=2;fontSize=11;" edge="1" parent="1" source="user" target="agentcore">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- AgentCore -> Bedrock -->
+        <mxCell id="e_agentcore_bedrock" value="2. LLM Inference" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#01A88D;strokeWidth=2;fontSize=11;" edge="1" parent="region" source="agentcore" target="bedrock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- AgentCore -> Gateway -->
+        <mxCell id="e_agentcore_gateway" value="3. MCP Request&lt;div&gt;(Semantic Query)&lt;/div&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#8C4FFF;strokeWidth=2;fontSize=11;" edge="1" parent="region" source="agentcore" target="gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Gateway -> Lambda Tools (semantic routing) -->
+        <mxCell id="e_gateway_lambda_arn" value="4. Route to&lt;div&gt;Best Match&lt;/div&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#FF8000;strokeWidth=2;fontSize=10;" edge="1" parent="region" source="gateway" target="lambda_arn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_gateway_lambda_cidr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#FF8000;strokeWidth=2;dashed=1;" edge="1" parent="region" source="gateway" target="lambda_cidr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_gateway_lambda_json" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#FF8000;strokeWidth=2;dashed=1;" edge="1" parent="region" source="gateway" target="lambda_json">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_gateway_lambda_name" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#FF8000;strokeWidth=2;dashed=1;" edge="1" parent="region" source="gateway" target="lambda_name">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Lambda -> Gateway (response) -->
+        <mxCell id="e_lambda_gateway_response" value="5. Return Result" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#0066CC;strokeWidth=2;fontSize=11;startArrow=classic;startFill=1;endArrow=none;endFill=0;" edge="1" parent="region" source="lambda_arn" target="gateway">
+          <mxGeometry x="0.15" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="660" y="50" />
+              <mxPoint x="379" y="50" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Gateway -> AgentCore (response) -->
+        <mxCell id="e_gateway_agentcore_response" value="6. MCP Response" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#0066CC;strokeWidth=2;fontSize=11;startArrow=classic;startFill=1;endArrow=none;endFill=0;" edge="1" parent="region" source="gateway" target="agentcore">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- IAM -> AgentCore -->
+        <mxCell id="e_iam_agentcore" value="Permissions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#DD344C;strokeWidth=2;dashed=1;fontSize=10;" edge="1" parent="region" source="iam" target="agentcore">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- AgentCore -> CloudWatch -->
+        <mxCell id="e_agentcore_cloudwatch" value="Logs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#E7157B;strokeWidth=2;fontSize=10;" edge="1" parent="region" source="agentcore" target="cloudwatch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="legend_title" value="Line Colors" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=15;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="150" y="820" width="100" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="leg1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#009900;strokeWidth=2;endArrow=none;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="260" y="835" as="sourcePoint" />
+            <mxPoint x="320" y="835" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg1_text" value="User request" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="325" y="822" width="100" height="25" as="geometry" />
+        </mxCell>
+
+        <mxCell id="leg2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#8C4FFF;strokeWidth=2;endArrow=none;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="835" as="sourcePoint" />
+            <mxPoint x="500" y="835" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg2_text" value="MCP (semantic query)" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="505" y="822" width="160" height="25" as="geometry" />
+        </mxCell>
+
+        <mxCell id="leg3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#FF8000;strokeWidth=2;endArrow=none;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="680" y="835" as="sourcePoint" />
+            <mxPoint x="740" y="835" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg3_text" value="Gateway routing" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="745" y="822" width="130" height="25" as="geometry" />
+        </mxCell>
+
+        <mxCell id="leg4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#0066CC;strokeWidth=2;endArrow=none;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="890" y="835" as="sourcePoint" />
+            <mxPoint x="950" y="835" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg4_text" value="Response flow" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="955" y="822" width="120" height="25" as="geometry" />
+        </mxCell>
+
+        <mxCell id="leg5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#01A88D;strokeWidth=2;endArrow=none;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="260" y="865" as="sourcePoint" />
+            <mxPoint x="320" y="865" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg5_text" value="LLM inference" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="325" y="852" width="100" height="25" as="geometry" />
+        </mxCell>
+
+        <mxCell id="leg6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#DD344C;strokeWidth=2;dashed=1;endArrow=none;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="865" as="sourcePoint" />
+            <mxPoint x="500" y="865" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg6_text" value="IAM permissions" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="505" y="852" width="120" height="25" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
