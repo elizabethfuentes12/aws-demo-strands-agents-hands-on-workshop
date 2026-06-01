@@ -1,0 +1,18 @@
+{
+  "name": "process_refund",
+  "description": "Process a refund for an order",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "order_id": {
+        "type": "string",
+        "description": "The order ID to refund"
+      },
+      "amount": {
+        "type": "number",
+        "description": "The refund amount in dollars"
+      }
+    },
+    "required": ["order_id", "amount"]
+  }
+}

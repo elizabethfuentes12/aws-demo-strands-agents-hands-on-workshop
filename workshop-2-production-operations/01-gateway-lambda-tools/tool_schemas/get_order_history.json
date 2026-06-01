@@ -1,0 +1,14 @@
+{
+  "name": "get_order_history",
+  "description": "Get order history for a customer",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "customer_id": {
+        "type": "string",
+        "description": "The customer ID (e.g. C-1001)"
+      }
+    },
+    "required": ["customer_id"]
+  }
+}

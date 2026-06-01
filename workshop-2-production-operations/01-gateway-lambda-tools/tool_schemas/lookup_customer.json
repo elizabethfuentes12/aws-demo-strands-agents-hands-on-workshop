@@ -1,0 +1,14 @@
+{
+  "name": "lookup_customer",
+  "description": "Look up a customer by their ID",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "customer_id": {
+        "type": "string",
+        "description": "The customer ID (e.g. C-1001)"
+      }
+    },
+    "required": ["customer_id"]
+  }
+}

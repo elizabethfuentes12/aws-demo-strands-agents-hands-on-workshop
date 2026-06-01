@@ -1,10 +1,11 @@
 """Connect to AgentCore Gateway via MCP IAM client and run the customer service agent."""
 
+import os
 from strands import Agent
 from strands.tools.mcp import MCPClient
 
 # Replace with your Gateway endpoint URL from Module 1
-GATEWAY_ENDPOINT_URL = "YOUR_GATEWAY_ENDPOINT_URL"
+GATEWAY_ENDPOINT_URL = os.environ.get("AGENTCORE_GATEWAY_URL", "YOUR_GATEWAY_ENDPOINT_URL")
 REGION = "us-east-1"
 
 # Connect to Gateway using MCP proxy with IAM auth

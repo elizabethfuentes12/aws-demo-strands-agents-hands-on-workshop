@@ -1,5 +1,6 @@
 """Customer service agent with AgentCore Memory for persistent context across sessions."""
 
+import os
 from strands import Agent
 from strands.tools.mcp import MCPClient
 from bedrock_agentcore.memory.integrations.strands.config import (
@@ -11,8 +12,8 @@ from bedrock_agentcore.memory.integrations.strands.session_manager import (
 )
 
 # --- Configuration ---
-GATEWAY_ENDPOINT_URL = "YOUR_GATEWAY_ENDPOINT_URL"
-MEMORY_ID = "YOUR_MEMORY_ID"
+GATEWAY_ENDPOINT_URL = os.environ.get("AGENTCORE_GATEWAY_URL", "YOUR_GATEWAY_ENDPOINT_URL")
+MEMORY_ID = os.environ.get("BEDROCK_AGENTCORE_MEMORY_ID", "YOUR_MEMORY_ID")
 REGION = "us-east-1"
 
 # --- Memory Configuration ---
