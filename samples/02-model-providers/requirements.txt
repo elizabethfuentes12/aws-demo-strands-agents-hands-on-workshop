@@ -1,4 +1,0 @@
-strands-agents
-strands-agents[anthropic]
-strands-agents[openai]
-strands-agents[ollama]
