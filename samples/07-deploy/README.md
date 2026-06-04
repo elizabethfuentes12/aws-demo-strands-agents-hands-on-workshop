@@ -12,13 +12,13 @@ A deployable agent wrapped in `BedrockAgentCoreApp` with an `@app.entrypoint`, r
 
 ![AgentCore deployment architecture](./images/agentcore-basic-architecture.png)
 
-The container image (agent code + dependencies) is pushed to Amazon ECR and pulled by AgentCore Runtime. At invocation, an IAM execution role grants access to Amazon Bedrock for inference, the agent runs its tools, returns the response, and CloudWatch captures logs and metrics — all with no servers to manage.
+`agentcore deploy` packages your agent code and uploads it to an Amazon S3 staging bucket (the default `direct_code_deploy` build), then provisions the AgentCore Runtime via AWS CloudFormation. At invocation, an IAM execution role grants the runtime access to Amazon Bedrock for inference, the agent runs its tools, and Amazon CloudWatch captures logs and traces — all with no servers to manage.
 
 ## Files
 
 | File | Purpose |
 |------|---------|
-| `module-07-deploy.ipynb` | Walkthrough: scaffold, deploy, and invoke |
+| `module-07-deploy.ipynb` | Walkthrough: configure, deploy, and invoke |
 | `main.py` | Deployable entrypoint (`BedrockAgentCoreApp` + agent) |
 | `steering_handlers.py` | Steering handlers from Module 3 |
 | `skills/` | Workflow skills from Module 3 |
@@ -31,11 +31,11 @@ Open `module-07-deploy.ipynb` in **VS Code** or **JupyterLab** for the full walk
 
 ```bash
 agentcore configure -e main.py    # prepare deployment (generates .bedrock_agentcore.yaml)
-agentcore deploy                  # build the container, push to ECR, create the runtime
+agentcore deploy                  # package code to S3 and create the runtime via CloudFormation
 agentcore invoke '{"prompt": "I am customer C-1001. What are my recent orders?"}'
 ```
 
-You need AWS credentials with AgentCore access, Docker running locally, and the `agentcore` CLI (from `bedrock-agentcore-starter-toolkit`).
+You need AWS credentials with AgentCore access and the `agentcore` CLI (from `bedrock-agentcore-starter-toolkit`). The default `direct_code_deploy` build runs in the cloud — no Docker required.
 
 ## Test locally first
 
