@@ -48,8 +48,8 @@ cd samlple-strands-agents-hands-on-workshop
 python3 -m venv .venv
 source .venv/bin/activate
 
-# Install dependencies
-pip install strands-agents strands-agents-tools strands-agents-evals
+# Install dependencies (or use each module's requirements.txt)
+pip install strands-agents strands-agents-evals bedrock-agentcore
 
 # Configure AWS credentials (Strands uses Bedrock by default)
 aws configure
@@ -63,7 +63,25 @@ aws configure
 
 ## Resources
 
-- [Strands Agents Documentation](https://strandsagents.com)
+- [Strands Agents Documentation](https://strandsagents.com/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
 - [Strands GitHub](https://github.com/strands-agents/sdk-python)
 - [Full Video Course](https://github.com/morganwillisaws/strands-course) — Deep dives on every topic covered here
-- [AgentCore Documentation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/)
+- [AgentCore Documentation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
+
+---
+
+## Contributing
+
+Contributions are welcome! See [CONTRIBUTING](CONTRIBUTING.md) for more information.
+
+---
+
+## Security
+
+If you discover a potential security issue in this project, notify AWS/Amazon Security via the [vulnerability reporting page](http://aws.amazon.com/security/vulnerability-reporting/). Please do **not** create a public GitHub issue.
+
+---
+
+## License
+
+This library is licensed under the MIT-0 License. See the [LICENSE](LICENSE) file for details.

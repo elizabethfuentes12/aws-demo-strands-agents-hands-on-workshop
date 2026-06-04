@@ -1,3 +1,2 @@
-strands-agents>=0.1.0
-strands-agents-tools>=0.1.0
-strands-agents-eval>=0.1.0
+strands-agents>=1.42.0
+strands-agents-evals>=0.2.1
