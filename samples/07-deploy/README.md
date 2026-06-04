@@ -27,15 +27,15 @@ The container image (agent code + dependencies) is pushed to Amazon ECR and pull
 
 ## How do I deploy it?
 
-Open `module-07-deploy.ipynb` in **VS Code** or **JupyterLab** for the full walkthrough, then run from a terminal:
+Open `module-07-deploy.ipynb` in **VS Code** or **JupyterLab** for the full walkthrough, then run from this folder:
 
 ```bash
-agentcore create customer-service-agent   # scaffold the project
-agentcore deploy                          # package and push to the runtime
-agentcore invoke customer-service-agent --prompt "I'm C-1001. What are my recent orders?"
+agentcore configure -e main.py    # prepare deployment (generates .bedrock_agentcore.yaml)
+agentcore deploy                  # build the container, push to ECR, create the runtime
+agentcore invoke '{"prompt": "I am customer C-1001. What are my recent orders?"}'
 ```
 
-You need AWS credentials with AgentCore access and the `bedrock-agentcore` CLI installed.
+You need AWS credentials with AgentCore access, Docker running locally, and the `agentcore` CLI (from `bedrock-agentcore-starter-toolkit`).
 
 ## Test locally first
 
