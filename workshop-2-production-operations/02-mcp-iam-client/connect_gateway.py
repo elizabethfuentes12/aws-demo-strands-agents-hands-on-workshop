@@ -1,21 +1,23 @@
 """Connect to AgentCore Gateway via MCP IAM client and run the customer service agent."""
 
 import os
+
+import boto3
+from mcp_proxy_for_aws.client import aws_iam_streamablehttp_client
 from strands import Agent
 from strands.tools.mcp import MCPClient
 
-# Replace with your Gateway endpoint URL from Module 1
+# GatewayUrl output of the Module 1 CDK stack
 GATEWAY_ENDPOINT_URL = os.environ.get("AGENTCORE_GATEWAY_URL", "YOUR_GATEWAY_ENDPOINT_URL")
-REGION = "us-east-1"
+REGION = os.environ.get("AWS_REGION") or boto3.Session().region_name
 
-# Connect to Gateway using MCP proxy with IAM auth
+# Connect to Gateway over streamable HTTP, signing every request with SigV4 (your AWS credentials)
 gateway_mcp = MCPClient(
-    command="uvx",
-    args=[
-        "mcp-proxy-for-aws@latest",
-        GATEWAY_ENDPOINT_URL,
-        "--metadata", f"AWS_REGION={REGION}",
-    ],
+    lambda: aws_iam_streamablehttp_client(
+        endpoint=GATEWAY_ENDPOINT_URL,
+        aws_region=REGION,
+        aws_service="bedrock-agentcore",
+    )
 )
 
 # Create the agent with Gateway tools

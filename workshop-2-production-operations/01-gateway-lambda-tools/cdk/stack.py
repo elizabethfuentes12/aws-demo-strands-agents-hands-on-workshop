@@ -1,63 +1,114 @@
-"""CDK stack that deploys customer service tools as Lambda functions for AgentCore Gateway."""
+"""CDK stack: customer service Lambda tools behind an AgentCore Gateway (IAM auth), plus AgentCore Memory."""
 
+import json
 import os
 from aws_cdk import (
     Stack,
     Duration,
-    aws_lambda as _lambda,
-    aws_iam as iam,
+    RemovalPolicy,
     CfnOutput,
+    aws_bedrockagentcore as agentcore,
+    aws_lambda as _lambda,
+    aws_logs as logs,
 )
 from constructs import Construct
+
+MODULE_DIR = os.path.join(os.path.dirname(__file__), "..")
+
+# tool name -> construct id prefix (output names stay LookupCustomerArn, ...)
+TOOLS = {
+    "lookup_customer": "LookupCustomer",
+    "get_order_history": "GetOrderHistory",
+    "process_refund": "ProcessRefund",
+}
+
+
+def load_tool_definition(tool_name: str) -> agentcore.ToolDefinition:
+    """Build a Gateway tool definition from tool_schemas/<tool_name>.json."""
+    with open(os.path.join(MODULE_DIR, "tool_schemas", f"{tool_name}.json")) as f:
+        spec = json.load(f)
+    schema = spec["inputSchema"]
+    return agentcore.ToolDefinition(
+        name=spec["name"],
+        description=spec["description"],
+        input_schema=agentcore.SchemaDefinition(
+            type=agentcore.SchemaDefinitionType.OBJECT,
+            required=schema.get("required"),
+            properties={
+                key: agentcore.SchemaDefinition(
+                    type=agentcore.SchemaDefinitionType.of(prop["type"]),
+                    description=prop.get("description"),
+                )
+                for key, prop in schema["properties"].items()
+            },
+        ),
+    )
 
 
 class CustomerServiceToolsStack(Stack):
     def __init__(self, scope: Construct, construct_id: str, **kwargs) -> None:
         super().__init__(scope, construct_id, **kwargs)
 
-        # Path to Lambda function code (relative to cdk/ directory)
-        lambda_base = os.path.join(os.path.dirname(__file__), "..", "lambda_tools")
+        # --- AgentCore Gateway (MCP endpoint, callers sign requests with SigV4) ---
 
-        # --- Lambda Functions ---
-
-        self.lookup_customer_fn = _lambda.Function(
+        gateway = agentcore.Gateway(
             self,
-            "LookupCustomerFn",
-            function_name="customer-service-lookup-customer",
-            runtime=_lambda.Runtime.PYTHON_3_12,
-            handler="handler.handler",
-            code=_lambda.Code.from_asset(os.path.join(lambda_base, "lookup_customer")),
-            timeout=Duration.seconds(10),
-            memory_size=128,
-            description="Looks up a customer by ID",
+            "CustomerServiceGateway",
+            description="Customer service tools gateway",
+            authorizer_configuration=agentcore.GatewayAuthorizer.using_aws_iam(),
         )
 
-        self.get_order_history_fn = _lambda.Function(
-            self,
-            "GetOrderHistoryFn",
-            function_name="customer-service-get-order-history",
-            runtime=_lambda.Runtime.PYTHON_3_12,
-            handler="handler.handler",
-            code=_lambda.Code.from_asset(os.path.join(lambda_base, "get_order_history")),
-            timeout=Duration.seconds(10),
-            memory_size=128,
-            description="Gets order history for a customer",
-        )
+        # --- One ARM64 Lambda per tool, registered as a Gateway target ---
 
-        self.process_refund_fn = _lambda.Function(
+        for tool_name, prefix in TOOLS.items():
+            log_group = logs.LogGroup(
+                self,
+                f"{prefix}Logs",
+                retention=logs.RetentionDays.ONE_WEEK,
+                removal_policy=RemovalPolicy.DESTROY,
+            )
+            fn = _lambda.Function(
+                self,
+                f"{prefix}Fn",
+                runtime=_lambda.Runtime.PYTHON_3_13,
+                architecture=_lambda.Architecture.ARM_64,
+                handler="handler.handler",
+                code=_lambda.Code.from_asset(os.path.join(MODULE_DIR, "lambda_tools", tool_name)),
+                timeout=Duration.seconds(10),
+                memory_size=128,
+                log_group=log_group,
+                description=f"Customer service tool: {tool_name}",
+            )
+            gateway.add_lambda_target(
+                f"{prefix}Target",
+                gateway_target_name=tool_name.replace("_", "-"),
+                lambda_function=fn,
+                tool_schema=agentcore.ToolSchema.from_inline([load_tool_definition(tool_name)]),
+            )
+            CfnOutput(self, f"{prefix}Arn", value=fn.function_arn)
+
+        # --- AgentCore Memory: semantic facts + user preferences (used in Module 3) ---
+
+        memory = agentcore.Memory(
             self,
-            "ProcessRefundFn",
-            function_name="customer-service-process-refund",
-            runtime=_lambda.Runtime.PYTHON_3_12,
-            handler="handler.handler",
-            code=_lambda.Code.from_asset(os.path.join(lambda_base, "process_refund")),
-            timeout=Duration.seconds(10),
-            memory_size=128,
-            description="Processes a refund for an order",
+            "CustomerServiceMemory",
+            description="Memory for customer service agent",
+            expiration_duration=Duration.days(7),
+            memory_strategies=[
+                agentcore.MemoryStrategy.using_semantic(
+                    strategy_name="semantic_facts",
+                    namespaces=["/users/{actorId}/facts"],
+                ),
+                agentcore.MemoryStrategy.using_user_preference(
+                    strategy_name="user_preferences",
+                    namespaces=["/users/{actorId}/preferences"],
+                ),
+            ],
         )
 
         # --- Outputs ---
 
-        CfnOutput(self, "LookupCustomerArn", value=self.lookup_customer_fn.function_arn)
-        CfnOutput(self, "GetOrderHistoryArn", value=self.get_order_history_fn.function_arn)
-        CfnOutput(self, "ProcessRefundArn", value=self.process_refund_fn.function_arn)
+        CfnOutput(self, "GatewayId", value=gateway.gateway_id)
+        CfnOutput(self, "GatewayArn", value=gateway.gateway_arn)
+        CfnOutput(self, "GatewayUrl", value=gateway.gateway_url)
+        CfnOutput(self, "MemoryId", value=memory.memory_id)
