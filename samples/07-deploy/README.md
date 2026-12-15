@@ -55,18 +55,34 @@ The CodeZip build runs without Docker. The first deploy bootstraps CDK in your a
 
 ## Test locally first
 
-`main.py` runs standalone with `python main.py` (it calls `app.run()`), so you can verify the agent before deploying. From the `CustomerService` folder, `agentcore dev` runs the runtime locally too.
+`main.py` runs standalone (it calls `app.run()`), so you can verify the agent before deploying. From this folder:
+
+```bash
+pip install -r requirements.txt
+python main.py
+```
+
+From the `CustomerService` folder, `agentcore dev` runs the runtime locally too. The agent uses `context_manager="auto"`, which also gives it a `retrieve_context` tool to read back content it moved out of context.
 
 ## How do I delete everything?
 
-From the `CustomerService` folder, remove every resource from the project and deploy the empty project. The CLI then deletes the CloudFormation stack:
+The runtime bills while it is invoked. From the `CustomerService` folder, remove every resource from the project and deploy the empty project. The CLI then deletes the CloudFormation stack, which removes the runtime and its IAM role:
 
 ```bash
 agentcore remove all --yes
 agentcore deploy --yes
 ```
 
-The CDK bootstrap stack (`CDKToolkit`) stays in your account because other CDK apps use it.
+Two things stay after teardown:
+
+- The runtime log group, which the runtime creates on its own (CloudWatch Logs charges for stored logs). Find it and delete it:
+
+  ```bash
+  aws logs describe-log-groups --log-group-name-prefix /aws/bedrock-agentcore/runtimes/ --query 'logGroups[].logGroupName'
+  aws logs delete-log-group --log-group-name /aws/bedrock-agentcore/runtimes/<runtime-id>-DEFAULT
+  ```
+
+- The code zip in the CDK bootstrap (`CDKToolkit`) assets bucket. The bootstrap stack stays in your account because other CDK apps use it.
 
 ## What's next
 
