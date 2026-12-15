@@ -32,7 +32,7 @@ export AGENTCORE_GATEWAY_URL="<GatewayUrl output>"
 export BEDROCK_AGENTCORE_MEMORY_ID="<MemoryId output>"
 ```
 
-Then open `module-03-memory.ipynb` in **VS Code** or **JupyterLab** and run the cells top to bottom, or run `python agent_with_memory.py`. Long-term extraction runs on the AgentCore side and takes about a minute; the notebook waits for it before starting the new session.
+Then open `module-03-memory.ipynb` in **VS Code** or **JupyterLab** and run the cells top to bottom, or run `python agent_with_memory.py`. Long-term extraction runs on the AgentCore side and takes a few minutes; the notebook waits for it before starting the new session.
 
 ## Key concept
 
