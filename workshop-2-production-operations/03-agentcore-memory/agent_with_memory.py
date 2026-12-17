@@ -1,51 +1,46 @@
 """Customer service agent with AgentCore Memory for persistent context across sessions."""
 
 import os
-from strands import Agent
-from strands.tools.mcp import MCPClient
-from bedrock_agentcore.memory.integrations.strands.config import (
-    AgentCoreMemoryConfig,
-    RetrievalConfig,
-)
-from bedrock_agentcore.memory.integrations.strands.session_manager import (
-    AgentCoreMemorySessionManager,
-)
 
-# --- Configuration ---
+import boto3
+from bedrock_agentcore.memory.integrations.strands.memorystore import create_agentcore_memory_stores
+from mcp_proxy_for_aws.client import aws_iam_streamablehttp_client
+from strands import Agent
+from strands.memory import MemoryManager
+from strands.tools.mcp import MCPClient
+
+# --- Configuration (GatewayUrl and MemoryId outputs of the Module 1 CDK stack) ---
 GATEWAY_ENDPOINT_URL = os.environ.get("AGENTCORE_GATEWAY_URL", "YOUR_GATEWAY_ENDPOINT_URL")
 MEMORY_ID = os.environ.get("BEDROCK_AGENTCORE_MEMORY_ID", "YOUR_MEMORY_ID")
-REGION = "us-east-1"
+REGION = os.environ.get("AWS_REGION") or boto3.Session().region_name
 
-# --- Memory Configuration ---
-config = AgentCoreMemoryConfig(
+# --- Memory: recall from both strategy namespaces, write turns for server-side extraction ---
+stores = create_agentcore_memory_stores(
     memory_id=MEMORY_ID,
-    session_id="session-001",
     actor_id="customer-sarah",
-    retrieval_config={
-        "/users/{actorId}/facts": RetrievalConfig(),
-        "/users/{actorId}/preferences": RetrievalConfig(),
-    },
-)
-
-session_manager = AgentCoreMemorySessionManager(
-    agentcore_memory_config=config,
+    session_id="session-001",
+    namespaces=[
+        {"namespace": "/users/{actorId}/facts", "writable": True},
+        {"namespace": "/users/{actorId}/preferences"},
+    ],
+    extraction=True,
     region_name=REGION,
 )
+memory_manager = MemoryManager(stores=stores)
 
 # --- MCP Client for Gateway Tools ---
 gateway_mcp = MCPClient(
-    command="uvx",
-    args=[
-        "mcp-proxy-for-aws@latest",
-        GATEWAY_ENDPOINT_URL,
-        "--metadata", f"AWS_REGION={REGION}",
-    ],
+    lambda: aws_iam_streamablehttp_client(
+        endpoint=GATEWAY_ENDPOINT_URL,
+        aws_region=REGION,
+        aws_service="bedrock-agentcore",
+    )
 )
 
 # --- Agent ---
 agent = Agent(
     tools=[gateway_mcp],
-    session_manager=session_manager,
+    memory_manager=memory_manager,
     system_prompt=(
         "You are a customer service agent for an e-commerce company. "
         "You help customers check their account info, order status, and process refunds. "
